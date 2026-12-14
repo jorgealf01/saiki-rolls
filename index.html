@@ -103,7 +103,7 @@
 <body class="min-h-screen bg-obsidian text-ivory flex flex-col">
 
   <!-- Contenedor de notificaciones toast -->
-  <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-[80] flex flex-col gap-2 w-[92%] max-w-sm pointer-events-none"></div>
+  <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-[70] flex flex-col gap-2 w-[92%] max-w-sm pointer-events-none"></div>
 
   <!-- ==================== ENCABEZADO PRINCIPAL ==================== -->
   <header class="sticky top-0 z-30 bg-obsidian/95 backdrop-blur-md border-b gold-border-subtle">
@@ -136,7 +136,6 @@
 
         <!-- Estado de Conexión + Botón Panel Admin -->
         <div class="flex items-center gap-2 shrink-0">
-          <!-- Indicador visible de conexión a Firestore o Modo Local -->
           <div id="connection-badge" title="Estado de sincronización de datos"
             class="px-2.5 py-1.5 rounded-xl bg-amber-500/10 border border-amber-400/30 text-amber-300 text-[11px] font-semibold flex items-center gap-1.5 transition">
             <span id="connection-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0"></span>
@@ -161,7 +160,7 @@
       <!-- Columna Izquierda: Buscador, Categorías y Platos (8 cols en escritorio) -->
       <div class="lg:col-span-8 space-y-4 min-w-0">
 
-        <!-- Banner de Bienvenida y TikTok -->
+        <!-- Banner de Bienvenida y Redes -->
         <section class="rounded-3xl bg-gradient-to-br from-[#16151C] via-[#111116] to-[#0C0C0F] border gold-border-subtle p-4 sm:p-5 gold-card-glow">
           <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div>
@@ -175,12 +174,13 @@
                 Arma tu orden en dólares (<strong class="text-goldBright">$</strong>) y envíala lista por WhatsApp.
               </p>
             </div>
-            <a id="header-tiktok-link" href="https://www.tiktok.com/@saikirolls" target="_blank" rel="noopener noreferrer"
-              class="flex items-center gap-2 text-[11px] text-mutedGold hover:text-goldBright bg-black/45 hover:bg-goldBase/10 border border-goldBase/25 hover:border-goldBase/50 rounded-2xl px-3.5 py-2.5 self-start sm:self-center shrink-0 transition active:scale-[0.98]">
+            <div class="flex items-center gap-2 text-[11px] text-mutedGold bg-black/40 border border-goldBase/20 rounded-2xl px-3 py-2 self-start sm:self-center shrink-0">
               <i data-lucide="sparkles" class="w-4 h-4 text-goldBright shrink-0"></i>
-              <span>TikTok: <strong id="header-tiktok-handle" class="text-goldBright">@SAIKIROLLS</strong></span>
-              <i data-lucide="external-link" class="w-3.5 h-3.5 text-goldBase shrink-0"></i>
-            </a>
+              <a id="banner-tiktok-link" href="https://www.tiktok.com/@saikirolls" target="_blank" rel="noopener noreferrer"
+                class="hover:text-goldBright underline decoration-goldBase/50 transition">
+                TikTok: <strong id="banner-tiktok-handle" class="text-goldBright">@SAIKIROLLS</strong>
+              </a>
+            </div>
           </div>
         </section>
 
@@ -267,11 +267,8 @@
       <button type="button" data-admin-tab="menu" class="admin-tab-btn min-h-[42px] py-2 px-2 rounded-xl text-xs font-bold bg-gradient-to-r from-goldDeep via-goldBase to-goldBright text-obsidian transition">
         Menú y Precios
       </button>
-      <button type="button" data-admin-tab="orders" class="admin-tab-btn min-h-[42px] py-2 px-2 rounded-xl text-xs font-semibold text-mutedGold hover:text-ivory transition flex items-center justify-center gap-1.5">
-        <span>Pedidos</span>
-        <span id="admin-pending-badge" class="px-1.5 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-500/20 text-amber-300 border border-amber-400/30">
-          0
-        </span>
+      <button type="button" data-admin-tab="orders" class="admin-tab-btn min-h-[42px] py-2 px-2 rounded-xl text-xs font-semibold text-mutedGold hover:text-ivory transition">
+        Pedidos
       </button>
       <button type="button" data-admin-tab="settings" class="admin-tab-btn min-h-[42px] py-2 px-2 rounded-xl text-xs font-semibold text-mutedGold hover:text-ivory transition">
         Configuración
@@ -326,25 +323,32 @@
       </div>
     </div>
 
-    <!-- PESTAÑA 2: PEDIDOS REGISTRADOS Y CONTROL DE ESTADO -->
-    <div id="admin-tab-orders" class="hidden space-y-4">
+    <!-- PESTAÑA 2: PEDIDOS REGISTRADOS -->
+    <div id="admin-tab-orders" class="hidden space-y-3">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-        <div>
-          <h3 class="text-xs font-bold uppercase tracking-wider text-mutedGold">
-            Control de pedidos (<span id="admin-orders-count">0</span>)
-          </h3>
-          <p class="text-[11px] text-mutedGold/70 mt-0.5">
-            Marca cada orden como <strong class="text-emerald-300">Entregado</strong> o actualiza su estado para llevar el control del local.
-          </p>
+        <h3 class="text-xs font-bold uppercase tracking-wider text-mutedGold">
+          Historial de pedidos (<span id="admin-orders-count">0</span>)
+        </h3>
+        <div id="admin-order-status-filters" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+          <button type="button" data-order-status="ALL"
+            class="order-status-filter-btn min-h-[34px] px-3 py-1 rounded-xl text-[11px] font-bold bg-gradient-to-r from-goldDeep via-goldBase to-goldBright text-obsidian whitespace-nowrap transition">
+            Todos
+          </button>
+          <button type="button" data-order-status="Pendiente"
+            class="order-status-filter-btn min-h-[34px] px-3 py-1 rounded-xl text-[11px] font-semibold bg-charcoalCard text-mutedGold hover:text-ivory border gold-border-subtle whitespace-nowrap transition">
+            Pendiente
+          </button>
+          <button type="button" data-order-status="En preparación"
+            class="order-status-filter-btn min-h-[34px] px-3 py-1 rounded-xl text-[11px] font-semibold bg-charcoalCard text-mutedGold hover:text-ivory border gold-border-subtle whitespace-nowrap transition">
+            En preparación
+          </button>
+          <button type="button" data-order-status="Entregado"
+            class="order-status-filter-btn min-h-[34px] px-3 py-1 rounded-xl text-[11px] font-semibold bg-charcoalCard text-mutedGold hover:text-ivory border gold-border-subtle whitespace-nowrap transition">
+            Entregado
+          </button>
         </div>
       </div>
-
-      <!-- Filtros de estado de pedidos -->
-      <div id="order-status-filters" class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
-        <!-- Renderizado dinámico vía JS -->
-      </div>
-
-      <div id="admin-orders-list" class="space-y-3">
+      <div id="admin-orders-list" class="space-y-2.5">
         <!-- Renderizado dinámico vía JS -->
       </div>
     </div>
@@ -352,7 +356,7 @@
     <!-- PESTAÑA 3: CONFIGURACIÓN DEL RESTAURANTE -->
     <div id="admin-tab-settings" class="hidden space-y-4">
       <div class="rounded-3xl bg-charcoalCard border gold-border-subtle p-4 sm:p-5 space-y-4">
-        <h3 class="font-display-brand text-sm font-bold text-goldBright">Identidad, Redes y Contacto</h3>
+        <h3 class="font-display-brand text-sm font-bold text-goldBright">Identidad y Contacto</h3>
 
         <div>
           <label for="cfg-restaurant-name" class="block text-xs font-semibold text-mutedGold mb-1">
@@ -370,12 +374,20 @@
             class="w-full min-h-[42px] px-3.5 py-2 rounded-xl bg-obsidian border gold-border-subtle text-sm text-ivory focus:outline-none focus:border-goldBright" />
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
             <label for="cfg-whatsapp" class="block text-xs font-semibold text-mutedGold mb-1">
-              WhatsApp de Pedidos (código de país + número, sin +)
+              WhatsApp (código país + número)
             </label>
             <input id="cfg-whatsapp" type="text" placeholder="584241141268"
+              class="w-full min-h-[42px] px-3.5 py-2 rounded-xl bg-obsidian border gold-border-subtle text-sm text-ivory focus:outline-none focus:border-goldBright" />
+          </div>
+
+          <div>
+            <label for="cfg-tiktok" class="block text-xs font-semibold text-mutedGold mb-1">
+              Usuario de TikTok
+            </label>
+            <input id="cfg-tiktok" type="text" placeholder="@saikirolls"
               class="w-full min-h-[42px] px-3.5 py-2 rounded-xl bg-obsidian border gold-border-subtle text-sm text-ivory focus:outline-none focus:border-goldBright" />
           </div>
 
@@ -386,14 +398,6 @@
             <input id="cfg-pin" type="text" maxlength="8" placeholder="2026"
               class="w-full min-h-[42px] px-3.5 py-2 rounded-xl bg-obsidian border gold-border-subtle text-sm text-ivory focus:outline-none focus:border-goldBright" />
           </div>
-        </div>
-
-        <div>
-          <label for="cfg-tiktok" class="block text-xs font-semibold text-mutedGold mb-1">
-            Usuario o enlace de TikTok
-          </label>
-          <input id="cfg-tiktok" type="text" placeholder="@saikirolls"
-            class="w-full min-h-[42px] px-3.5 py-2 rounded-xl bg-obsidian border gold-border-subtle text-sm text-ivory focus:outline-none focus:border-goldBright" />
         </div>
 
         <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
@@ -481,31 +485,30 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL DE RESPALDO PARA WHATSAPP ==================== -->
-  <div id="wa-fallback-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
+  <!-- ==================== MODAL DE RESPALDO / ENLACE DE WHATSAPP ==================== -->
+  <div id="whatsapp-fallback-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="w-full max-w-md rounded-3xl bg-charcoalCard border gold-border-subtle p-5 shadow-2xl animate-fade-up space-y-3.5">
-      <div class="flex items-center justify-between">
+      <div class="flex items-center justify-between gap-2">
         <h3 class="font-display-brand text-base font-bold text-goldBright">Pedido Listo para WhatsApp</h3>
-        <button id="btn-close-wa-fallback" type="button" aria-label="Cerrar ventana"
-          class="min-w-[36px] min-h-[36px] rounded-xl bg-surfaceRaised text-mutedGold hover:text-ivory flex items-center justify-center">
+        <button id="btn-close-wa-modal" type="button" aria-label="Cerrar ventana"
+          class="min-w-[36px] min-h-[36px] rounded-xl bg-surfaceRaised text-mutedGold hover:text-ivory flex items-center justify-center transition">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
       <p class="text-xs text-mutedGold/85">
-        Si WhatsApp no abrió automáticamente, usa el enlace directo o copia el resumen del pedido:
+        Tu pedido quedó guardado en el historial. Si la ventana emergente de WhatsApp fue bloqueada por el navegador, abre el enlace directo o copia el resumen:
       </p>
-      <textarea id="wa-fallback-text" rows="7" readonly
+      <textarea id="wa-fallback-text" rows="8" readonly
         class="w-full p-3 rounded-2xl bg-obsidian border gold-border-subtle text-xs text-ivory focus:outline-none resize-none"></textarea>
       <div class="flex flex-col sm:flex-row gap-2">
         <button id="btn-copy-wa-text" type="button"
-          class="flex-1 min-h-[42px] px-4 py-2 rounded-xl bg-surfaceRaised hover:bg-goldBase/15 text-goldBright border border-goldBase/40 text-xs font-bold transition flex items-center justify-center gap-1.5">
-          <i data-lucide="copy" class="w-4 h-4"></i>
-          <span>Copiar Mensaje</span>
+          class="flex-1 min-h-[42px] px-4 py-2 rounded-xl bg-surfaceRaised hover:bg-goldBase/15 text-goldBright border border-goldBase/35 text-xs font-bold transition">
+          Copiar Resumen
         </button>
-        <a id="wa-fallback-link" href="#" target="_blank" rel="noopener noreferrer"
-          class="flex-1 min-h-[42px] px-4 py-2 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-obsidian text-xs font-extrabold transition flex items-center justify-center gap-1.5">
+        <a id="wa-direct-link" href="https://wa.me/584241141268" target="_blank" rel="noopener noreferrer"
+          class="flex-1 min-h-[42px] px-4 py-2 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-obsidian text-xs font-extrabold flex items-center justify-center gap-1.5 transition">
           <i data-lucide="external-link" class="w-4 h-4"></i>
-          <span>Abrir WhatsApp</span>
+          <span>Enviar pedido a Restaurante</span>
         </a>
       </div>
     </div>
@@ -515,15 +518,12 @@
   <footer class="border-t gold-border-subtle bg-[#070709] py-5 px-4 text-center text-xs text-mutedGold/80">
     <p class="font-display-brand text-goldBright font-bold tracking-wider">SAIKI ROLLS</p>
     <p id="footer-motto" class="italic text-mutedGold mt-0.5">Vivir la vida a tu lado, Es otro rollo</p>
-    <div class="mt-2 flex items-center justify-center gap-2 text-[11px] text-mutedGold/65">
+    <p class="text-[11px] text-mutedGold/55 mt-1.5">
       <a id="footer-tiktok-link" href="https://www.tiktok.com/@saikirolls" target="_blank" rel="noopener noreferrer"
-        class="text-goldBright hover:underline font-semibold inline-flex items-center gap-1">
-        <span id="footer-tiktok-handle">TikTok @SAIKIROLLS</span>
-        <i data-lucide="external-link" class="w-3 h-3"></i>
-      </a>
-      <span>·</span>
-      <span>Precios en USD ($)</span>
-    </div>
+        class="hover:text-goldBright underline decoration-goldBase/40 transition">
+        TikTok <span id="footer-tiktok-handle">@SAIKIROLLS</span>
+      </a> · Precios en USD ($)
+    </p>
   </footer>
 
   <!-- ==================== LÓGICA DE APLICACIÓN + FIREBASE FIRESTORE ==================== -->
@@ -563,20 +563,15 @@
       "Bebidas"
     ];
 
-    const ORDER_STATUSES = [
-      "Pendiente",
-      "En Preparación",
-      "Entregado",
-      "Cancelado"
-    ];
-
     const DEFAULT_CONFIG = {
       restaurantName: "SAIKI ROLLS",
       motto: "Vivir la vida a tu lado, Es otro rollo",
       whatsappPhone: "584241141268",
-      adminPin: "2026",
-      tiktokHandle: "@SAIKIROLLS"
+      tiktokHandle: "@SAIKIROLLS",
+      adminPin: "2026"
     };
+
+    const ORDER_STATUSES = ["Pendiente", "En preparación", "Entregado"];
 
     const DEFAULT_MENU_SEED = [
       // ENTRADAS
@@ -635,7 +630,7 @@
     // Estado reactivo
     let configState = loadLocalConfig();
     let menuItems = loadLocalMenu();
-    let ordersList = normalizeOrders(loadLocalOrders());
+    let ordersList = loadLocalOrders();
     let cartItems = []; // { id, name, price, qty }
     let orderMode = "Delivery"; // "Delivery" | "Retiro Local" | "Mesa"
     let activeCategory = "ALL";
@@ -688,15 +683,6 @@
       } catch (e) {
         console.warn("No se pudo guardar menú en localStorage:", e);
       }
-    }
-
-    function normalizeOrders(list) {
-      if (!Array.isArray(list)) return [];
-      return list.map((ord) => ({
-        ...ord,
-        status: ORDER_STATUSES.includes(ord.status) ? ord.status : "Pendiente",
-        updatedAt: ord.updatedAt || ord.createdAt || ""
-      }));
     }
 
     function loadLocalOrders() {
@@ -755,11 +741,13 @@
           })
           .catch(() => {});
 
+        // Sembrar configuración inicial si no existe
         const cfgSnap = await getDoc(configDocRef);
         if (!cfgSnap.exists()) {
           await setDoc(configDocRef, DEFAULT_CONFIG);
         }
 
+        // Sembrar menú inicial si está vacío en Firestore
         const menuSnap = await getDocs(menuColRef);
         if (menuSnap.empty) {
           const batch = writeBatch(db);
@@ -769,6 +757,7 @@
           await batch.commit();
         }
 
+        // Escucha en tiempo real de configuración
         onSnapshot(
           configDocRef,
           (snap) => {
@@ -788,6 +777,7 @@
           }
         );
 
+        // Escucha en tiempo real del menú
         onSnapshot(
           menuColRef,
           (snap) => {
@@ -809,6 +799,7 @@
           }
         );
 
+        // Escucha en tiempo real de pedidos
         onSnapshot(
           ordersColRef,
           (snap) => {
@@ -816,9 +807,8 @@
             const cloudOrders = [];
             snap.forEach((d) => cloudOrders.push({ id: d.id, ...d.data() }));
             cloudOrders.sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || "")));
-            ordersList = normalizeOrders(cloudOrders);
+            ordersList = cloudOrders;
             saveLocalOrders(ordersList);
-            updateAdminPendingBadge();
             if (isAdminLoggedIn && activeAdminTab === "orders") {
               renderAdminOrders();
             }
@@ -842,35 +832,13 @@
       return `$${num.toFixed(2)}`;
     }
 
-    function formatShortDate(isoStr) {
-      if (!isoStr) return "";
-      try {
-        return new Date(isoStr).toLocaleString("es-VE", { dateStyle: "short", timeStyle: "short" });
-      } catch {
-        return "";
-      }
-    }
-
-    function normalizeTikTokUrl(rawHandle) {
-      const cleaned = String(rawHandle || DEFAULT_CONFIG.tiktokHandle).trim();
-      if (/^https?:\/\//i.test(cleaned)) {
-        return cleaned;
-      }
-      const handle = cleaned.replace(/^@+/, "").replace(/^\/+/, "") || "saikirolls";
-      return `https://www.tiktok.com/@${handle}`;
-    }
-
-    function formatTikTokLabel(rawHandle) {
-      const cleaned = String(rawHandle || DEFAULT_CONFIG.tiktokHandle).trim();
-      if (/^https?:\/\//i.test(cleaned)) {
-        const parts = cleaned.split("/@");
-        if (parts.length > 1 && parts[1]) {
-          return "@" + parts[1].split(/[?#]/)[0].toUpperCase();
-        }
-        return "@SAIKIROLLS";
-      }
-      const handle = cleaned.replace(/^@+/, "").toUpperCase() || "SAIKIROLLS";
-      return `@${handle}`;
+    function normalizeTiktokHandle(rawHandle) {
+      const cleaned = String(rawHandle || DEFAULT_CONFIG.tiktokHandle)
+        .trim()
+        .replace(/^https?:\/\/(www\.)?tiktok\.com\/@?/i, "")
+        .replace(/^@+/, "")
+        .trim();
+      return cleaned || "saikirolls";
     }
 
     function showToast(message, type = "success") {
@@ -889,29 +857,31 @@
         toast.style.opacity = "0";
         toast.style.transition = "opacity 0.25s ease";
         setTimeout(() => toast.remove(), 260);
-      }, 3000);
+      }, 3200);
     }
 
     function applyBranding() {
       const name = configState.restaurantName || DEFAULT_CONFIG.restaurantName;
       const motto = configState.motto || DEFAULT_CONFIG.motto;
-      const tiktokUrl = normalizeTikTokUrl(configState.tiktokHandle);
-      const tiktokLabel = formatTikTokLabel(configState.tiktokHandle);
+      const rawTikTok = (configState.tiktokHandle || DEFAULT_CONFIG.tiktokHandle).trim();
+      const cleanHandle = rawTikTok.replace(/^@+/, "") || "SAIKIROLLS";
+      const displayHandle = `@${cleanHandle.toUpperCase()}`;
+      const profileUrl = `https://www.tiktok.com/@${encodeURIComponent(cleanHandle.toLowerCase())}`;
 
       document.title = `${name} | ${motto}`;
       document.getElementById("brand-name-display").textContent = name;
       document.getElementById("brand-motto-display").textContent = motto;
       document.getElementById("footer-motto").textContent = motto;
 
-      const headerTikTokLink = document.getElementById("header-tiktok-link");
-      const headerTikTokHandle = document.getElementById("header-tiktok-handle");
-      const footerTikTokLink = document.getElementById("footer-tiktok-link");
-      const footerTikTokHandle = document.getElementById("footer-tiktok-handle");
+      const bannerLink = document.getElementById("banner-tiktok-link");
+      const bannerHandle = document.getElementById("banner-tiktok-handle");
+      const footerLink = document.getElementById("footer-tiktok-link");
+      const footerHandle = document.getElementById("footer-tiktok-handle");
 
-      if (headerTikTokLink) headerTikTokLink.href = tiktokUrl;
-      if (headerTikTokHandle) headerTikTokHandle.textContent = tiktokLabel;
-      if (footerTikTokLink) footerTikTokLink.href = tiktokUrl;
-      if (footerTikTokHandle) footerTikTokHandle.textContent = `TikTok ${tiktokLabel}`;
+      if (bannerLink) bannerLink.href = profileUrl;
+      if (bannerHandle) bannerHandle.textContent = displayHandle;
+      if (footerLink) footerLink.href = profileUrl;
+      if (footerHandle) footerHandle.textContent = displayHandle;
     }
 
     // ==================== RENDERIZADO DEL MENÚ ====================
@@ -1060,31 +1030,6 @@
       });
     }
 
-    function snapshotCartFormValues(suffix) {
-      const nameEl = document.getElementById(`order-customer-name-${suffix}`);
-      const notesEl = document.getElementById(`order-notes-${suffix}`);
-      const addressEl = document.getElementById(`order-address-${suffix}`);
-      const tableEl = document.getElementById(`order-table-${suffix}`);
-      return {
-        customerName: nameEl ? nameEl.value : "",
-        notes: notesEl ? notesEl.value : "",
-        address: addressEl ? addressEl.value : "",
-        tableInfo: tableEl ? tableEl.value : ""
-      };
-    }
-
-    function restoreCartFormValues(suffix, draft) {
-      if (!draft) return;
-      const nameEl = document.getElementById(`order-customer-name-${suffix}`);
-      const notesEl = document.getElementById(`order-notes-${suffix}`);
-      const addressEl = document.getElementById(`order-address-${suffix}`);
-      const tableEl = document.getElementById(`order-table-${suffix}`);
-      if (nameEl && draft.customerName) nameEl.value = draft.customerName;
-      if (notesEl && draft.notes) notesEl.value = draft.notes;
-      if (addressEl && draft.address) addressEl.value = draft.address;
-      if (tableEl && draft.tableInfo) tableEl.value = draft.tableInfo;
-    }
-
     window.addItemToCart = function (itemId) {
       const item = menuItems.find((m) => m.id === itemId);
       if (!item || item.available === false) {
@@ -1119,16 +1064,62 @@
       renderStorefront();
     };
 
-    window.setOrderMode = function (mode, suffix = "desktop") {
-      const draftDesktop = snapshotCartFormValues("desktop");
-      const draftMobile = snapshotCartFormValues("mobile");
+    function preserveCartFormValues() {
+      const snapshots = {};
+      ["desktop", "mobile"].forEach((suffix) => {
+        const nameEl = document.getElementById(`order-customer-name-${suffix}`);
+        const addrEl = document.getElementById(`order-address-${suffix}`);
+        const tblEl = document.getElementById(`order-table-${suffix}`);
+        const notesEl = document.getElementById(`order-notes-${suffix}`);
+        if (nameEl || addrEl || tblEl || notesEl) {
+          snapshots[suffix] = {
+            name: nameEl ? nameEl.value : "",
+            address: addrEl ? addrEl.value : "",
+            table: tblEl ? tblEl.value : "",
+            notes: notesEl ? notesEl.value : ""
+          };
+        }
+      });
+      return snapshots;
+    }
+
+    function restoreCartFormValues(snapshots) {
+      ["desktop", "mobile"].forEach((suffix) => {
+        const snap = snapshots[suffix];
+        if (!snap) return;
+        const nameEl = document.getElementById(`order-customer-name-${suffix}`);
+        const addrEl = document.getElementById(`order-address-${suffix}`);
+        const tblEl = document.getElementById(`order-table-${suffix}`);
+        const notesEl = document.getElementById(`order-notes-${suffix}`);
+        if (nameEl && snap.name) nameEl.value = snap.name;
+        if (addrEl && snap.address) addrEl.value = snap.address;
+        if (tblEl && snap.table) tblEl.value = snap.table;
+        if (notesEl && snap.notes) notesEl.value = snap.notes;
+      });
+    }
+
+    window.setOrderMode = function (mode) {
+      const suffix = document.getElementById("mobile-cart-drawer") && !document.getElementById("mobile-cart-drawer").classList.contains("hidden")
+        ? "mobile"
+        : "desktop";
+      const draftName = document.getElementById(`order-customer-name-${suffix}`)?.value ?? "";
+      const draftAddress = document.getElementById(`order-address-${suffix}`)?.value ?? "";
+      const draftTable = document.getElementById(`order-table-${suffix}`)?.value ?? "";
+      const draftNotes = document.getElementById(`order-notes-${suffix}`)?.value ?? "";
+
       orderMode = mode;
       renderCartPanels();
-      restoreCartFormValues("desktop", draftDesktop);
-      restoreCartFormValues("mobile", draftMobile);
-      if (suffix === "mobile") {
-        const nextField = document.getElementById(mode === "Delivery" ? "order-address-mobile" : mode === "Mesa" ? "order-table-mobile" : "order-customer-name-mobile");
-        if (nextField) nextField.focus();
+
+      const nextNameEl = document.getElementById(`order-customer-name-${suffix}`);
+      const nextNotesEl = document.getElementById(`order-notes-${suffix}`);
+      if (nextNameEl && draftName) nextNameEl.value = draftName;
+      if (nextNotesEl && draftNotes) nextNotesEl.value = draftNotes;
+      if (mode === "Delivery") {
+        const nextAddrEl = document.getElementById(`order-address-${suffix}`);
+        if (nextAddrEl && draftAddress) nextAddrEl.value = draftAddress;
+      } else if (mode === "Mesa") {
+        const nextTableEl = document.getElementById(`order-table-${suffix}`);
+        if (nextTableEl && draftTable) nextTableEl.value = draftTable;
       }
     };
 
@@ -1148,7 +1139,7 @@
         .map((mode) => {
           const active = orderMode === mode;
           return `
-            <button type="button" onclick="setOrderMode('${mode}', '${suffix}')"
+            <button type="button" onclick="setOrderMode('${mode}')"
               class="min-h-[40px] px-2 py-2 rounded-xl text-[11px] sm:text-xs font-bold transition ${
                 active
                   ? "bg-gradient-to-r from-goldDeep via-goldBase to-goldBright text-obsidian shadow-sm"
@@ -1267,7 +1258,7 @@
             <button type="button" onclick="submitWhatsAppOrder('${suffix}')"
               class="w-full min-h-[46px] px-4 py-3 rounded-2xl bg-[#25D366] hover:bg-[#20bd5a] text-obsidian font-extrabold text-xs sm:text-sm shadow-lg shadow-black/50 active:scale-[0.99] transition flex items-center justify-center gap-2">
               <i data-lucide="send" class="w-4 h-4 shrink-0"></i>
-              <span>Enviar Pedido por WhatsApp</span>
+              <span>Enviar pedido a Restaurante</span>
             </button>
           </div>
         </div>
@@ -1275,6 +1266,7 @@
     }
 
     function renderCartPanels() {
+      const snapshots = preserveCartFormValues();
       const desktopSlot = document.getElementById("desktop-cart-slot");
       const mobileSlot = document.getElementById("mobile-cart-slot");
       const mobileCount = document.getElementById("mobile-cart-count");
@@ -1293,26 +1285,32 @@
         mobileSlot.innerHTML = buildCartMarkup("mobile");
       }
 
+      restoreCartFormValues(snapshots);
       lucide.createIcons();
     }
 
-    function openWhatsAppFallbackModal(waUrl, message) {
-      const textArea = document.getElementById("wa-fallback-text");
-      const linkEl = document.getElementById("wa-fallback-link");
-      if (textArea) textArea.value = message;
+    function openWhatsAppFallbackModal(messageText, waUrl) {
+      const txtEl = document.getElementById("wa-fallback-text");
+      const linkEl = document.getElementById("wa-direct-link");
+      if (txtEl) txtEl.value = messageText;
       if (linkEl) linkEl.href = waUrl;
-      document.getElementById("wa-fallback-modal").classList.remove("hidden");
+      document.getElementById("whatsapp-fallback-modal").classList.remove("hidden");
       lucide.createIcons();
     }
 
     function closeWhatsAppFallbackModal() {
-      document.getElementById("wa-fallback-modal").classList.add("hidden");
+      document.getElementById("whatsapp-fallback-modal").classList.add("hidden");
     }
 
-    window.submitWhatsAppOrder = async function (suffix) {
+    window.submitWhatsAppOrder = async function (suffix, event) {
+      if (event) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+
       if (isSubmittingOrder) return;
 
-      if (cartItems.length === 0) {
+      if (!Array.isArray(cartItems) || cartItems.length === 0) {
         showToast("Agrega al menos un producto al carrito antes de enviar.", "error");
         return;
       }
@@ -1340,12 +1338,11 @@
       }
 
       isSubmittingOrder = true;
-
       try {
         const subtotal = getCartSubtotal();
         const brand = configState.restaurantName || DEFAULT_CONFIG.restaurantName;
         const motto = configState.motto || DEFAULT_CONFIG.motto;
-        const phone = (configState.whatsappPhone || DEFAULT_CONFIG.whatsappPhone).replace(/\D/g, "") || "584241141268";
+        const phone = (configState.whatsappPhone || DEFAULT_CONFIG.whatsappPhone).replace(/\D/g, "");
 
         const lines = cartItems.map(
           (c) => `• ${c.qty}x ${c.name} — ${formatUSD(c.price * c.qty)}`
@@ -1369,7 +1366,6 @@
           ...(notes ? [`📝 *Notas:* ${notes}`] : [])
         ].join("\n");
 
-        const nowIso = new Date().toISOString();
         const orderRecord = {
           id: "ord-" + Date.now() + "-" + Math.random().toString(36).substring(2, 6),
           customerName,
@@ -1377,16 +1373,14 @@
           address,
           tableInfo,
           notes,
+          status: "Pendiente",
           items: cartItems.map((c) => ({ ...c })),
           total: subtotal,
-          status: "Pendiente",
-          createdAt: nowIso,
-          updatedAt: nowIso
+          createdAt: new Date().toISOString()
         };
 
-        ordersList = normalizeOrders([orderRecord, ...ordersList]);
+        ordersList = [orderRecord, ...ordersList];
         saveLocalOrders(ordersList);
-        updateAdminPendingBadge();
 
         if (isCloudConnected && ordersColRef) {
           try {
@@ -1397,18 +1391,18 @@
         }
 
         const waUrl = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
-        const popupWin = window.open(waUrl, "_blank", "noopener,noreferrer");
+        const openedWin = window.open(waUrl, "_blank", "noopener,noreferrer");
+        if (!openedWin) {
+          window.location.href = waUrl;
+        }
 
         cartItems = [];
         closeMobileCartDrawer();
         renderStorefront();
-
-        if (!popupWin) {
-          openWhatsAppFallbackModal(waUrl, message);
-          showToast("Pedido guardado. Abre WhatsApp desde la ventana emergente.");
-        } else {
-          showToast("Pedido registrado y enviado a WhatsApp.");
+        if (isAdminLoggedIn && activeAdminTab === "orders") {
+          renderAdminOrders();
         }
+        showToast("Pedido registrado y enviado a WhatsApp.");
       } finally {
         isSubmittingOrder = false;
       }
@@ -1467,7 +1461,6 @@
       document.getElementById("storefront-view").classList.add("hidden");
       document.getElementById("mobile-cart-bar").classList.add("hidden");
       document.getElementById("admin-view").classList.remove("hidden");
-      updateAdminPendingBadge();
       populateCategorySelects();
       populateSettingsInputs();
       switchAdminTab(activeAdminTab);
@@ -1489,8 +1482,8 @@
       document.querySelectorAll(".admin-tab-btn").forEach((btn) => {
         const isCurrent = btn.dataset.adminTab === tab;
         btn.className = isCurrent
-          ? "admin-tab-btn min-h-[42px] py-2 px-2 rounded-xl text-xs font-bold bg-gradient-to-r from-goldDeep via-goldBase to-goldBright text-obsidian transition flex items-center justify-center gap-1.5"
-          : "admin-tab-btn min-h-[42px] py-2 px-2 rounded-xl text-xs font-semibold text-mutedGold hover:text-ivory transition flex items-center justify-center gap-1.5";
+          ? "admin-tab-btn min-h-[42px] py-2 px-2 rounded-xl text-xs font-bold bg-gradient-to-r from-goldDeep via-goldBase to-goldBright text-obsidian transition"
+          : "admin-tab-btn min-h-[42px] py-2 px-2 rounded-xl text-xs font-semibold text-mutedGold hover:text-ivory transition";
       });
 
       if (tab === "menu") renderAdminMenu();
@@ -1498,13 +1491,6 @@
       if (tab === "settings") populateSettingsInputs();
 
       lucide.createIcons();
-    }
-
-    function updateAdminPendingBadge() {
-      const badge = document.getElementById("admin-pending-badge");
-      if (!badge) return;
-      const activeCount = ordersList.filter((o) => (o.status || "Pendiente") !== "Entregado" && o.status !== "Cancelado").length;
-      badge.textContent = String(activeCount);
     }
 
     function populateCategorySelects() {
@@ -1537,10 +1523,8 @@
             <div class="rounded-2xl bg-charcoalCard border gold-border-subtle p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${!isAvail ? "opacity-65" : ""}">
               <div class="min-w-0 flex-1">
                 <div class="flex items-center gap-2 flex-wrap">
-                  <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-goldBase/15 text-goldBase">
-                    ${item.category}
-                  </span>
-                  <span class="text-xs font-extrabold text-goldBright">${formatUSD(item.price)}</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-goldBase/15 text-goldBright">${item.category}</span>
+                  <span class="font-extrabold text-xs text-goldBright">${formatUSD(item.price)}</span>
                 </div>
                 <h4 class="font-bold text-sm text-ivory mt-1">${item.name}</h4>
                 <p class="text-xs text-mutedGold/75 line-clamp-1">${item.description || ""}</p>
@@ -1718,172 +1702,85 @@
       showToast("Ítem eliminado del menú.");
     };
 
-    // ==================== GESTIÓN DE ESTADO DE PEDIDOS ====================
-
-    function getOrderStatusBadgeClass(status) {
-      switch (status) {
-        case "Entregado":
-          return "bg-emerald-500/15 text-emerald-300 border border-emerald-400/35";
-        case "En Preparación":
-          return "bg-sky-500/15 text-sky-300 border border-sky-400/35";
-        case "Cancelado":
-          return "bg-red-500/15 text-red-300 border border-red-400/35";
-        default:
-          return "bg-amber-500/15 text-amber-300 border border-amber-400/35";
-      }
-    }
-
-    window.setOrderStatusFilter = function (filterKey) {
-      activeOrderStatusFilter = filterKey;
-      renderAdminOrders();
-    };
-
-    window.updateOrderStatus = async function (orderId, nextStatus) {
-      if (!ORDER_STATUSES.includes(nextStatus)) return;
-      const idx = ordersList.findIndex((o) => o.id === orderId);
-      if (idx === -1) return;
-
-      const updatedAt = new Date().toISOString();
-      ordersList[idx] = {
-        ...ordersList[idx],
-        status: nextStatus,
-        updatedAt
-      };
-      saveLocalOrders(ordersList);
-      updateAdminPendingBadge();
-
-      if (isCloudConnected && ordersColRef) {
-        try {
-          await updateDoc(doc(db, "saiki_orders", orderId), {
-            status: nextStatus,
-            updatedAt
-          });
-        } catch (err) {
-          console.warn("Error actualizando estado del pedido en Firestore:", err);
-        }
-      }
-
-      renderAdminOrders();
-      showToast(`Pedido marcado como "${nextStatus}".`);
-    };
-
-    function renderOrderStatusFilterBar() {
-      const barEl = document.getElementById("order-status-filters");
-      if (!barEl) return;
-
-      const filters = [
-        { key: "ALL", label: "Todos" },
-        ...ORDER_STATUSES.map((st) => ({ key: st, label: st }))
-      ];
-
-      barEl.innerHTML = filters
-        .map((f) => {
-          const count =
-            f.key === "ALL"
-              ? ordersList.length
-              : ordersList.filter((o) => (o.status || "Pendiente") === f.key).length;
-          const active = activeOrderStatusFilter === f.key;
-          return `
-            <button type="button" onclick="setOrderStatusFilter('${f.key}')"
-              class="min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 transition flex items-center gap-1.5 ${
-                active
-                  ? "bg-gradient-to-r from-goldDeep via-goldBase to-goldBright text-obsidian"
-                  : "bg-charcoalCard text-mutedGold hover:text-ivory border gold-border-subtle"
-              }">
-              <span>${f.label}</span>
-              <span class="px-1.5 py-0.5 rounded-full text-[10px] ${
-                active ? "bg-obsidian/20 text-obsidian" : "bg-obsidian text-goldBright"
-              }">${count}</span>
-            </button>
-          `;
-        })
-        .join("");
-    }
-
     function renderAdminOrders() {
-      renderOrderStatusFilterBar();
-
       const listEl = document.getElementById("admin-orders-list");
       const countEl = document.getElementById("admin-orders-count");
 
-      const visibleOrders =
+      document.querySelectorAll(".order-status-filter-btn").forEach((btn) => {
+        const isCurrent = btn.dataset.orderStatus === activeOrderStatusFilter;
+        btn.className = isCurrent
+          ? "order-status-filter-btn min-h-[34px] px-3 py-1 rounded-xl text-[11px] font-bold bg-gradient-to-r from-goldDeep via-goldBase to-goldBright text-obsidian whitespace-nowrap transition"
+          : "order-status-filter-btn min-h-[34px] px-3 py-1 rounded-xl text-[11px] font-semibold bg-charcoalCard text-mutedGold hover:text-ivory border gold-border-subtle whitespace-nowrap transition";
+      });
+
+      const filteredOrders =
         activeOrderStatusFilter === "ALL"
           ? ordersList
           : ordersList.filter((o) => (o.status || "Pendiente") === activeOrderStatusFilter);
 
-      countEl.textContent = String(visibleOrders.length);
-      updateAdminPendingBadge();
+      countEl.textContent = filteredOrders.length;
 
-      if (visibleOrders.length === 0) {
+      if (filteredOrders.length === 0) {
         listEl.innerHTML = `
           <div class="rounded-2xl bg-charcoalCard border gold-border-subtle p-6 text-center text-xs text-mutedGold/70">
-            ${
-              ordersList.length === 0
-                ? "Aún no hay pedidos registrados."
-                : `No hay pedidos en el estado "${activeOrderStatusFilter}".`
-            }
+            No hay pedidos en este estado.
           </div>
         `;
         return;
       }
 
-      listEl.innerHTML = visibleOrders
+      const statusBadgeClasses = {
+        Pendiente: "bg-amber-500/15 text-amber-300 border border-amber-400/35",
+        "En preparación": "bg-sky-500/15 text-sky-300 border border-sky-400/35",
+        Entregado: "bg-emerald-500/15 text-emerald-300 border border-emerald-400/35"
+      };
+
+      listEl.innerHTML = filteredOrders
         .map((ord) => {
-          const status = ORDER_STATUSES.includes(ord.status) ? ord.status : "Pendiente";
-          const isDelivered = status === "Entregado";
-          const createdLabel = formatShortDate(ord.createdAt);
-          const updatedLabel = ord.updatedAt && ord.updatedAt !== ord.createdAt ? formatShortDate(ord.updatedAt) : "";
+          const currentStatus = ord.status || "Pendiente";
+          const badgeStyle = statusBadgeClasses[currentStatus] || statusBadgeClasses.Pendiente;
+          const dateLabel = ord.createdAt
+            ? new Date(ord.createdAt).toLocaleString("es-VE", { dateStyle: "short", timeStyle: "short" })
+            : "";
           const itemsSummary = (ord.items || []).map((i) => `${i.qty}x ${i.name}`).join(", ");
 
+          const actionButtons = ORDER_STATUSES.map((st) => {
+            const isSelected = currentStatus === st;
+            return `
+              <button type="button" onclick="setOrderStatus('${ord.id}', '${st}')"
+                class="min-h-[34px] px-3 py-1 rounded-xl text-[11px] font-bold transition ${
+                  isSelected
+                    ? "bg-gradient-to-r from-goldDeep via-goldBase to-goldBright text-obsidian shadow-sm"
+                    : "bg-obsidian text-mutedGold hover:text-ivory border gold-border-subtle"
+                }">
+                ${st}
+              </button>
+            `;
+          }).join("");
+
           return `
-            <div class="rounded-2xl bg-charcoalCard border ${isDelivered ? "border-emerald-400/30" : "gold-border-subtle"} p-4 space-y-3">
-              <div class="flex items-start justify-between gap-2 flex-wrap">
-                <div class="space-y-1">
-                  <div class="flex items-center gap-2 flex-wrap">
-                    <span class="font-bold text-sm text-ivory">${ord.customerName}</span>
-                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-goldBase/15 text-goldBright">${ord.mode}</span>
-                    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${getOrderStatusBadgeClass(status)}">
-                      ${status}
-                    </span>
-                  </div>
-                  <p class="text-[10px] text-mutedGold/55">
-                    Creado: ${createdLabel}${updatedLabel ? ` · Actualizado: ${updatedLabel}` : ""}
-                  </p>
+            <div class="rounded-2xl bg-charcoalCard border gold-border-subtle p-4 space-y-2.5 ${currentStatus === "Entregado" ? "opacity-85" : ""}">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="font-bold text-sm text-ivory">${ord.customerName}</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-goldBase/15 text-goldBright">${ord.mode}</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${badgeStyle}">${currentStatus}</span>
                 </div>
                 <span class="font-extrabold text-sm text-goldBright">${formatUSD(ord.total)}</span>
               </div>
-
-              <p class="text-xs text-mutedGold/90 leading-relaxed">${itemsSummary}</p>
+              <p class="text-xs text-mutedGold/85">${itemsSummary}</p>
               ${ord.address ? `<p class="text-[11px] text-mutedGold/75">Dirección: ${ord.address}</p>` : ""}
               ${ord.tableInfo ? `<p class="text-[11px] text-mutedGold/75">Mesa: ${ord.tableInfo}</p>` : ""}
               ${ord.notes ? `<p class="text-[11px] text-mutedGold/75">Nota: ${ord.notes}</p>` : ""}
-
               <div class="pt-2 border-t border-goldBase/15 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <button type="button"
-                  onclick="updateOrderStatus('${ord.id}', '${isDelivered ? "Pendiente" : "Entregado"}')"
-                  class="min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-1.5 ${
-                    isDelivered
-                      ? "bg-surfaceRaised hover:bg-amber-500/15 text-amber-300 border border-amber-400/30"
-                      : "bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-400/40"
-                  }">
-                  <i data-lucide="${isDelivered ? "rotate-ccw" : "check-circle-2"}" class="w-4 h-4"></i>
-                  <span>${isDelivered ? "Marcar Pendiente" : "Marcar Entregado"}</span>
-                </button>
-
+                <span class="text-[10px] text-mutedGold/50">${dateLabel}</span>
                 <div class="flex items-center gap-1.5 flex-wrap">
-                  ${ORDER_STATUSES.map((st) => {
-                    const current = status === st;
-                    return `
-                      <button type="button" onclick="updateOrderStatus('${ord.id}', '${st}')"
-                        class="min-h-[34px] px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${
-                          current
-                            ? "bg-goldBase text-obsidian"
-                            : "bg-obsidian text-mutedGold hover:text-ivory border border-goldBase/20"
-                        }">
-                        ${st}
-                      </button>
-                    `;
-                  }).join("")}
+                  ${actionButtons}
+                  <button type="button" onclick="removeOrder('${ord.id}')" title="Eliminar pedido" aria-label="Eliminar pedido"
+                    class="min-h-[34px] px-2.5 py-1 rounded-xl text-[11px] font-bold bg-red-950/50 hover:bg-red-900/65 text-red-300 border border-red-500/30 flex items-center gap-1 transition">
+                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                    <span>Eliminar</span>
+                  </button>
                 </div>
               </div>
             </div>
@@ -1894,27 +1791,67 @@
       lucide.createIcons();
     }
 
+    window.setOrderStatus = async function (orderId, nextStatus) {
+      if (!ORDER_STATUSES.includes(nextStatus)) return;
+
+      const idx = ordersList.findIndex((o) => o.id === orderId);
+      if (idx === -1) return;
+
+      ordersList[idx] = { ...ordersList[idx], status: nextStatus, updatedAt: new Date().toISOString() };
+      saveLocalOrders(ordersList);
+
+      if (isCloudConnected && ordersColRef) {
+        try {
+          await updateDoc(doc(db, "saiki_orders", orderId), {
+            status: nextStatus,
+            updatedAt: ordersList[idx].updatedAt
+          });
+        } catch (err) {
+          console.warn("Error actualizando estado del pedido en Firestore:", err);
+        }
+      }
+
+      renderAdminOrders();
+      showToast(`Pedido marcado como "${nextStatus}".`);
+    };
+
+    window.removeOrder = async function (orderId) {
+      ordersList = ordersList.filter((o) => o.id !== orderId);
+      saveLocalOrders(ordersList);
+
+      if (isCloudConnected && ordersColRef) {
+        try {
+          await deleteDoc(doc(db, "saiki_orders", orderId));
+        } catch (err) {
+          console.warn("Error eliminando pedido en Firestore:", err);
+        }
+      }
+
+      renderAdminOrders();
+      showToast("Pedido eliminado del historial.");
+    };
+
     function populateSettingsInputs() {
       document.getElementById("cfg-restaurant-name").value = configState.restaurantName || DEFAULT_CONFIG.restaurantName;
       document.getElementById("cfg-motto").value = configState.motto || DEFAULT_CONFIG.motto;
       document.getElementById("cfg-whatsapp").value = configState.whatsappPhone || DEFAULT_CONFIG.whatsappPhone;
+      document.getElementById("cfg-tiktok").value = `@${normalizeTiktokHandle(configState.tiktokHandle)}`;
       document.getElementById("cfg-pin").value = configState.adminPin || DEFAULT_CONFIG.adminPin;
-      document.getElementById("cfg-tiktok").value = configState.tiktokHandle || DEFAULT_CONFIG.tiktokHandle;
     }
 
     async function handleSaveSettings() {
       const restaurantName = document.getElementById("cfg-restaurant-name").value.trim() || DEFAULT_CONFIG.restaurantName;
       const motto = document.getElementById("cfg-motto").value.trim() || DEFAULT_CONFIG.motto;
       const whatsappPhone = document.getElementById("cfg-whatsapp").value.replace(/\D/g, "") || DEFAULT_CONFIG.whatsappPhone;
+      const tiktokHandle = `@${normalizeTiktokHandle(document.getElementById("cfg-tiktok").value)}`;
       const adminPin = document.getElementById("cfg-pin").value.trim() || DEFAULT_CONFIG.adminPin;
-      const tiktokHandle = document.getElementById("cfg-tiktok").value.trim() || DEFAULT_CONFIG.tiktokHandle;
 
       if (whatsappPhone.length < 8) {
         showToast("Ingresa un número de WhatsApp válido con código de país.", "error");
         return;
       }
 
-      const nextConfig = { restaurantName, motto, whatsappPhone, adminPin, tiktokHandle };
+      const nextConfig = { restaurantName, motto, whatsappPhone, tiktokHandle, adminPin };
       configState = nextConfig;
       saveLocalConfig(nextConfig);
       applyBranding();
@@ -1957,7 +1894,6 @@
 
     document.addEventListener("DOMContentLoaded", () => {
       renderStorefront();
-      updateAdminPendingBadge();
       initFirebaseSync();
 
       document.getElementById("menu-search-input").addEventListener("input", (e) => {
@@ -1968,6 +1904,22 @@
       document.getElementById("btn-open-mobile-cart").addEventListener("click", openMobileCartDrawer);
       document.getElementById("btn-close-mobile-cart").addEventListener("click", closeMobileCartDrawer);
       document.getElementById("mobile-cart-backdrop").addEventListener("click", closeMobileCartDrawer);
+
+      document.getElementById("btn-close-wa-modal").addEventListener("click", closeWhatsAppFallbackModal);
+      document.getElementById("btn-copy-wa-text").addEventListener("click", () => {
+        const txt = document.getElementById("wa-fallback-text").value;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(() => showToast("Resumen copiado al portapapeles.")).catch(() => {
+            document.getElementById("wa-fallback-text").select();
+            document.execCommand("copy");
+            showToast("Resumen copiado al portapapeles.");
+          });
+        } else {
+          document.getElementById("wa-fallback-text").select();
+          document.execCommand("copy");
+          showToast("Resumen copiado al portapapeles.");
+        }
+      });
 
       document.getElementById("btn-open-admin").addEventListener("click", openPinModal);
       document.getElementById("btn-cancel-pin").addEventListener("click", closePinModal);
@@ -1990,13 +1942,11 @@
       document.getElementById("btn-save-settings").addEventListener("click", handleSaveSettings);
       document.getElementById("btn-reset-menu-seed").addEventListener("click", handleRestoreDefaultMenu);
 
-      document.getElementById("btn-close-wa-fallback").addEventListener("click", closeWhatsAppFallbackModal);
-      document.getElementById("btn-copy-wa-text").addEventListener("click", () => {
-        const ta = document.getElementById("wa-fallback-text");
-        if (!ta) return;
-        ta.select();
-        document.execCommand("copy");
-        showToast("Resumen del pedido copiado al portapapeles.");
+      document.querySelectorAll(".order-status-filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeOrderStatusFilter = btn.dataset.orderStatus || "ALL";
+          renderAdminOrders();
+        });
       });
 
       lucide.createIcons();
