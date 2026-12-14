@@ -10,8 +10,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
 
   <script>
     tailwind.config = {
@@ -144,7 +142,10 @@
 
           <button id="btn-open-admin" type="button"
             class="min-h-[38px] px-3 py-1.5 rounded-xl bg-surfaceRaised hover:bg-goldBase/15 text-goldBright border border-goldBase/40 text-xs font-semibold transition flex items-center gap-1.5 active:scale-[0.98]">
-            <i data-lucide="shield-lock" class="w-3.5 h-3.5 shrink-0"></i>
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+              <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+            </svg>
             <span class="hidden sm:inline">Panel Admin</span>
             <span class="sm:hidden">Admin</span>
           </button>
@@ -160,7 +161,7 @@
       <!-- Columna Izquierda: Buscador, Categorías y Platos (8 cols en escritorio) -->
       <div class="lg:col-span-8 space-y-4 min-w-0">
 
-        <!-- Banner de Bienvenida y Redes -->
+        <!-- Banner de Bienvenida, Redes y Tasa BCV -->
         <section class="rounded-3xl bg-gradient-to-br from-[#16151C] via-[#111116] to-[#0C0C0F] border gold-border-subtle p-4 sm:p-5 gold-card-glow">
           <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div>
@@ -171,22 +172,40 @@
                 Sabor japonés con estilo propio
               </h2>
               <p class="text-xs sm:text-sm text-mutedGold/90 mt-1">
-                Arma tu orden en dólares (<strong class="text-goldBright">$</strong>) y envíala lista por WhatsApp.
+                Arma tu orden en dólares (<strong class="text-goldBright">$</strong>) o consulta su equivalente a <strong class="text-goldBright">Tasa BCV</strong> y envíala por WhatsApp.
               </p>
             </div>
-            <div class="flex items-center gap-2 text-[11px] text-mutedGold bg-black/40 border border-goldBase/20 rounded-2xl px-3 py-2 self-start sm:self-center shrink-0">
-              <i data-lucide="sparkles" class="w-4 h-4 text-goldBright shrink-0"></i>
-              <a id="banner-tiktok-link" href="https://www.tiktok.com/@saikirolls" target="_blank" rel="noopener noreferrer"
-                class="hover:text-goldBright underline decoration-goldBase/50 transition">
-                TikTok: <strong id="banner-tiktok-handle" class="text-goldBright">@SAIKIROLLS</strong>
-              </a>
+            <div class="flex flex-wrap sm:flex-col items-start sm:items-end gap-2 shrink-0">
+              <div class="flex items-center gap-2 text-[11px] text-mutedGold bg-black/40 border border-goldBase/20 rounded-2xl px-3 py-2">
+                <svg class="w-4 h-4 text-goldBright shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z" />
+                </svg>
+                <a id="banner-tiktok-link" href="https://www.tiktok.com/@saikirolls" target="_blank" rel="noopener noreferrer"
+                  class="hover:text-goldBright underline decoration-goldBase/50 transition">
+                  TikTok: <strong id="banner-tiktok-handle" class="text-goldBright">@SAIKIROLLS</strong>
+                </a>
+              </div>
+              <div class="flex items-center gap-2 text-[11px] text-mutedGold bg-black/40 border border-goldBase/30 rounded-2xl px-3 py-1.5">
+                <svg class="w-3.5 h-3.5 text-goldBright shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="3" x2="21" y1="22" y2="22" />
+                  <line x1="6" x2="6" y1="18" y2="11" />
+                  <line x1="10" x2="10" y1="18" y2="11" />
+                  <line x1="14" x2="14" y1="18" y2="11" />
+                  <line x1="18" x2="18" y1="18" y2="11" />
+                  <polygon points="12 2 20 7 4 7" />
+                </svg>
+                <span><span id="banner-rate-label">Tasa BCV</span>: <strong id="banner-bcv-rate" class="text-goldBright">Bs. 939.56 / $1</strong></span>
+              </div>
             </div>
           </div>
         </section>
 
         <!-- Buscador Rápido -->
         <div class="relative">
-          <i data-lucide="search" class="w-4 h-4 text-mutedGold/70 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <svg class="w-4 h-4 text-mutedGold/70 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
           <input id="menu-search-input" type="search" placeholder="Buscar roll, combo, arroz chino, papas o bebida..."
             class="w-full min-h-[44px] pl-10 pr-4 py-2.5 rounded-2xl bg-charcoalCard border gold-border-subtle text-sm text-ivory placeholder:text-mutedGold/50 focus:outline-none focus:border-goldBright transition" />
         </div>
@@ -218,7 +237,11 @@
     <button id="btn-open-mobile-cart" type="button"
       class="w-full min-h-[48px] px-4 py-2.5 rounded-2xl bg-gradient-to-r from-goldDeep via-goldBase to-goldBright text-obsidian font-bold text-sm shadow-lg shadow-black/70 flex items-center justify-between gap-2 active:scale-[0.99] transition">
       <span class="flex items-center gap-2">
-        <i data-lucide="shopping-bag" class="w-4 h-4 shrink-0"></i>
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+          <path d="M3 6h18" />
+          <path d="M16 10a4 4 0 0 1-8 0" />
+        </svg>
         <span>Ver Pedido</span>
         <span id="mobile-cart-count" class="px-2 py-0.5 rounded-full bg-obsidian text-goldBright text-xs font-extrabold">
           0
@@ -238,7 +261,7 @@
           <span class="font-display-brand text-sm font-bold text-goldBright tracking-wider">TU ORDEN · SAIKI ROLLS</span>
           <button id="btn-close-mobile-cart" type="button" aria-label="Cerrar carrito"
             class="min-w-[38px] min-h-[38px] rounded-xl bg-black/40 hover:bg-black/60 text-mutedGold hover:text-ivory flex items-center justify-center transition">
-            <i data-lucide="x" class="w-4 h-4"></i>
+            ✕
           </button>
         </div>
         <div id="mobile-cart-slot" class="flex-1 overflow-y-auto">
@@ -257,8 +280,7 @@
       </div>
       <button id="btn-exit-admin" type="button"
         class="min-h-[42px] px-4 py-2 rounded-xl bg-surfaceRaised hover:bg-goldBase/15 text-goldBright border border-goldBase/40 text-xs font-semibold transition flex items-center justify-center gap-1.5 self-start sm:self-auto">
-        <i data-lucide="arrow-left" class="w-4 h-4"></i>
-        <span>Volver al Menú</span>
+        <span>← Volver al Menú</span>
       </button>
     </div>
 
@@ -280,8 +302,7 @@
       <!-- Agregar nuevo plato o presentación -->
       <div class="rounded-3xl bg-charcoalCard border gold-border-subtle p-4 sm:p-5 space-y-3">
         <h3 class="font-display-brand text-sm font-bold text-goldBright flex items-center gap-2">
-          <i data-lucide="plus-circle" class="w-4 h-4"></i>
-          <span>Agregar Ítem al Menú</span>
+          <span>+ Agregar Ítem al Menú</span>
         </h3>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
@@ -356,6 +377,55 @@
     <!-- PESTAÑA 3: CONFIGURACIÓN DEL RESTAURANTE -->
     <div id="admin-tab-settings" class="hidden space-y-4">
       <div class="rounded-3xl bg-charcoalCard border gold-border-subtle p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="font-display-brand text-sm font-bold text-goldBright">Tasa de Cambio BCV y Tasa Personalizada</h3>
+            <p class="text-[11px] text-mutedGold/75">Actualización automática diaria según el BCV o modo de tasa personalizada.</p>
+          </div>
+          <span id="admin-bcv-last-sync" class="text-[11px] text-goldBase font-semibold">
+            BCV oficial: Bs. 939.56 / $1
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+          <div>
+            <label for="cfg-rate-mode" class="block text-xs font-semibold text-mutedGold mb-1">
+              Modo de tasa aplicada
+            </label>
+            <select id="cfg-rate-mode"
+              class="w-full min-h-[42px] px-3 py-2 rounded-xl bg-obsidian border gold-border-subtle text-xs sm:text-sm text-ivory focus:outline-none focus:border-goldBright">
+              <option value="bcv">Tasa Oficial BCV (Automática diaria)</option>
+              <option value="custom">Tasa Personalizada (Manual)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="cfg-custom-rate" class="block text-xs font-semibold text-mutedGold mb-1">
+              Tasa Personalizada (Bs. por $1)
+            </label>
+            <input id="cfg-custom-rate" type="number" step="0.01" min="1" max="100000" placeholder="939.56"
+              class="w-full min-h-[42px] px-3.5 py-2 rounded-xl bg-obsidian border gold-border-subtle text-sm font-bold text-goldBright focus:outline-none focus:border-goldBright" />
+          </div>
+
+          <div class="flex gap-2">
+            <button id="btn-sync-bcv-now" type="button"
+              class="flex-1 min-h-[42px] px-3 py-2 rounded-xl bg-surfaceRaised hover:bg-goldBase/15 text-goldBright border border-goldBase/40 text-xs font-bold transition flex items-center justify-center gap-1.5">
+              <span>Sincronizar BCV Hoy</span>
+            </button>
+            <button id="btn-use-bcv-rate" type="button" title="Usar tasa oficial del BCV"
+              class="min-h-[42px] px-3 py-2 rounded-xl bg-goldBase/15 hover:bg-goldBase/25 text-goldBright border border-goldBase/30 text-xs font-bold transition">
+              Usar BCV
+            </button>
+          </div>
+        </div>
+
+        <label class="flex items-center gap-2.5 text-xs text-ivory cursor-pointer select-none">
+          <input id="cfg-auto-bcv" type="checkbox" class="w-4 h-4 accent-[#D4AF37] rounded" />
+          <span>Actualizar automáticamente cada día la tasa oficial del Banco Central de Venezuela (BCV)</span>
+        </label>
+      </div>
+
+      <div class="rounded-3xl bg-charcoalCard border gold-border-subtle p-4 sm:p-5 space-y-4">
         <h3 class="font-display-brand text-sm font-bold text-goldBright">Identidad y Contacto</h3>
 
         <div>
@@ -417,8 +487,8 @@
   <!-- ==================== MODAL DE PIN ADMINISTRATIVO ==================== -->
   <div id="pin-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="w-full max-w-xs rounded-3xl bg-charcoalCard border gold-border-subtle p-6 text-center shadow-2xl animate-fade-up">
-      <div class="w-12 h-12 rounded-2xl bg-goldBase/15 border border-goldBase/40 text-goldBright flex items-center justify-center mx-auto mb-3">
-        <i data-lucide="key-round" class="w-6 h-6"></i>
+      <div class="w-12 h-12 rounded-2xl bg-goldBase/15 border border-goldBase/40 text-goldBright flex items-center justify-center mx-auto mb-3 text-lg font-bold">
+        PIN
       </div>
       <h3 class="font-display-brand text-lg font-bold text-ivory">Acceso Admin</h3>
       <p class="text-xs text-mutedGold mt-1 mb-4">Ingresa el PIN para editar precios, platos o configuración.</p>
@@ -492,7 +562,7 @@
         <h3 class="font-display-brand text-base font-bold text-goldBright">Pedido Listo para WhatsApp</h3>
         <button id="btn-close-wa-modal" type="button" aria-label="Cerrar ventana"
           class="min-w-[36px] min-h-[36px] rounded-xl bg-surfaceRaised text-mutedGold hover:text-ivory flex items-center justify-center transition">
-          <i data-lucide="x" class="w-4 h-4"></i>
+          ✕
         </button>
       </div>
       <p class="text-xs text-mutedGold/85">
@@ -507,7 +577,6 @@
         </button>
         <a id="wa-direct-link" href="https://wa.me/584241141268" target="_blank" rel="noopener noreferrer"
           class="flex-1 min-h-[42px] px-4 py-2 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-obsidian text-xs font-extrabold flex items-center justify-center gap-1.5 transition">
-          <i data-lucide="external-link" class="w-4 h-4"></i>
           <span>Enviar pedido a Restaurante</span>
         </a>
       </div>
@@ -568,10 +637,23 @@
       motto: "Vivir la vida a tu lado, Es otro rollo",
       whatsappPhone: "584241141268",
       tiktokHandle: "@SAIKIROLLS",
-      adminPin: "2026"
+      adminPin: "2026",
+      bcvRate: 939.56,
+      customRate: 939.56,
+      useCustomRate: false,
+      lastBcvSyncDate: "",
+      acceptBcvRate: true,
+      autoSyncBcv: true,
+      autoSyncBcv: true
     };
 
     const ORDER_STATUSES = ["Pendiente", "En preparación", "Entregado"];
+    const PAYMENT_METHODS = [
+      "Pago Móvil",
+      "Punto de Venta",
+      "Efectivo Divisa",
+      "Efectivo Bolívares"
+    ];
 
     const DEFAULT_MENU_SEED = [
       // ENTRADAS
@@ -627,18 +709,63 @@
       orders: "saiki_rolls_orders_v1"
     };
 
+    // ==================== SANITIZACIÓN Y TASA BCV ====================
+
+    function sanitizeRateValue(rawVal, fallback = DEFAULT_CONFIG.bcvRate) {
+      const num = Number(rawVal);
+      if (!Number.isFinite(num) || num <= 0 || num > 100000) {
+        return Number(Number(fallback).toFixed(2));
+      }
+      return Number(num.toFixed(2));
+    }
+
+    function sanitizeBcvRate(rawVal) {
+      return sanitizeRateValue(rawVal, DEFAULT_CONFIG.bcvRate);
+    }
+
+    function getTodayVenezuelaKey() {
+      try {
+        const parts = new Intl.DateTimeFormat("en-CA", {
+          timeZone: "America/Caracas",
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit"
+        }).formatToParts(new Date());
+        const y = parts.find((p) => p.type === "year")?.value || "";
+        const m = parts.find((p) => p.type === "month")?.value || "";
+        const d = parts.find((p) => p.type === "day")?.value || "";
+        if (y && m && d) return `${y}-${m}-${d}`;
+      } catch {
+        // Respaldo local
+      }
+      return new Date().toISOString().slice(0, 10);
+    }
+
+    function sanitizeConfig(cfg) {
+      const merged = { ...DEFAULT_CONFIG, ...(cfg || {}) };
+      merged.bcvRate = sanitizeRateValue(merged.bcvRate, DEFAULT_CONFIG.bcvRate);
+      merged.customRate = sanitizeRateValue(merged.customRate ?? merged.bcvRate, merged.bcvRate);
+      merged.useCustomRate = Boolean(merged.useCustomRate);
+      merged.lastBcvSyncDate = typeof merged.lastBcvSyncDate === "string" ? merged.lastBcvSyncDate : "";
+      merged.acceptBcvRate = !merged.useCustomRate;
+      merged.autoSyncBcv = merged.autoSyncBcv !== false;
+      return merged;
+    }
+
     // Estado reactivo
-    let configState = loadLocalConfig();
+    let configState = sanitizeConfig(loadLocalConfig());
     let menuItems = loadLocalMenu();
     let ordersList = loadLocalOrders();
     let cartItems = []; // { id, name, price, qty }
     let orderMode = "Delivery"; // "Delivery" | "Retiro Local" | "Mesa"
+    let paymentMethod = "Pago Móvil"; // "Pago Móvil" | "Punto de Venta" | "Efectivo Divisa" | "Efectivo Bolívares"
     let activeCategory = "ALL";
     let searchQuery = "";
     let isAdminLoggedIn = false;
     let activeAdminTab = "menu";
     let activeOrderStatusFilter = "ALL";
     let isSubmittingOrder = false;
+    let dailyRateIntervalId = null;
 
     // Referencias Firestore
     let db = null;
@@ -647,12 +774,123 @@
     let configDocRef = null;
     let ordersColRef = null;
 
+    function getActiveRateInfo() {
+      const bcvRate = sanitizeRateValue(configState.bcvRate, DEFAULT_CONFIG.bcvRate);
+      const customRate = sanitizeRateValue(configState.customRate, bcvRate);
+      const isCustom = Boolean(configState.useCustomRate);
+      const activeRate = isCustom ? customRate : bcvRate;
+      return {
+        rate: activeRate,
+        bcvRate,
+        customRate,
+        isCustom,
+        label: isCustom ? "Tasa Personalizada" : "Tasa BCV"
+      };
+    }
+
+    function getCurrentBcvRate() {
+      return getActiveRateInfo().rate;
+    }
+
+    function formatBs(usdAmount) {
+      const num = Number(usdAmount);
+      const rate = getCurrentBcvRate();
+      if (!Number.isFinite(num)) return "Bs. 0.00";
+      return `Bs. ${(num * rate).toFixed(2)}`;
+    }
+
+    function isBolivarMethod(method) {
+      return method === "Pago Móvil" || method === "Punto de Venta" || method === "Efectivo Bolívares";
+    }
+
+    async function fetchOfficialBcvRate(notifyUser = false) {
+      const endpoints = [
+        {
+          url: "https://ve.dolarapi.com/v1/dolares/oficial",
+          extract: (data) => data?.promedio ?? data?.precio ?? data?.valor
+        },
+        {
+          url: "https://pydolarve.org/api/v1/dollar?page=bcv",
+          extract: (data) => data?.monitors?.usd?.price ?? data?.price
+        }
+      ];
+
+      const todayKey = getTodayVenezuelaKey();
+
+      for (const ep of endpoints) {
+        try {
+          const controller = new AbortController();
+          const timeoutId = setTimeout(() => controller.abort(), 5000);
+          const resp = await fetch(ep.url, { cache: "no-store", signal: controller.signal });
+          clearTimeout(timeoutId);
+          if (!resp.ok) continue;
+
+          const payload = await resp.json();
+          const candidate = Number(ep.extract(payload));
+          if (Number.isFinite(candidate) && candidate > 0 && candidate <= 100000) {
+            const cleanRate = Number(candidate.toFixed(2));
+            configState = sanitizeConfig({
+              ...configState,
+              bcvRate: cleanRate,
+              lastBcvSyncDate: todayKey
+            });
+            saveLocalConfig(configState);
+            applyBranding();
+            renderCartPanels();
+            if (isAdminLoggedIn && activeAdminTab === "settings") {
+              populateSettingsInputs();
+            }
+            if (isCloudConnected && configDocRef) {
+              try {
+                await setDoc(
+                  configDocRef,
+                  { bcvRate: cleanRate, lastBcvSyncDate: todayKey },
+                  { merge: true }
+                );
+              } catch (err) {
+                console.warn("No se pudo actualizar tasa BCV en Firestore:", err);
+              }
+            }
+            if (notifyUser) {
+              showToast(`Tasa oficial BCV sincronizada: Bs. ${cleanRate.toFixed(2)} / $1`);
+            }
+            return cleanRate;
+          }
+        } catch {
+          // Intentar siguiente fuente
+        }
+      }
+
+      if (notifyUser) {
+        showToast("No se pudo consultar la tasa oficial BCV en línea; puedes usar o editar la tasa personalizada.", "error");
+      }
+      return sanitizeRateValue(configState.bcvRate, DEFAULT_CONFIG.bcvRate);
+    }
+
+    function checkDailyBcvSync(force = false) {
+      if (configState.autoSyncBcv === false && !force) return;
+      const todayKey = getTodayVenezuelaKey();
+      if (force || configState.lastBcvSyncDate !== todayKey) {
+        fetchOfficialBcvRate(false);
+      }
+    }
+
+    function scheduleDailyBcvWatcher() {
+      if (dailyRateIntervalId) {
+        clearInterval(dailyRateIntervalId);
+      }
+      // Revisa cada 30 minutos si cambió el día calendario para actualizar la tasa BCV
+      dailyRateIntervalId = setInterval(() => {
+        checkDailyBcvSync(false);
+      }, 30 * 60 * 1000);
+    }
+
     // ==================== PERSISTENCIA LOCAL ====================
 
     function loadLocalConfig() {
       try {
         const raw = localStorage.getItem(LOCAL_STORAGE_KEYS.config);
-        return raw ? { ...DEFAULT_CONFIG, ...JSON.parse(raw) } : { ...DEFAULT_CONFIG };
+        return raw ? sanitizeConfig(JSON.parse(raw)) : { ...DEFAULT_CONFIG };
       } catch {
         return { ...DEFAULT_CONFIG };
       }
@@ -660,7 +898,7 @@
 
     function saveLocalConfig(cfg) {
       try {
-        localStorage.setItem(LOCAL_STORAGE_KEYS.config, JSON.stringify(cfg));
+        localStorage.setItem(LOCAL_STORAGE_KEYS.config, JSON.stringify(sanitizeConfig(cfg)));
       } catch (e) {
         console.warn("No se pudo guardar config en localStorage:", e);
       }
@@ -741,13 +979,11 @@
           })
           .catch(() => {});
 
-        // Sembrar configuración inicial si no existe
         const cfgSnap = await getDoc(configDocRef);
         if (!cfgSnap.exists()) {
           await setDoc(configDocRef, DEFAULT_CONFIG);
         }
 
-        // Sembrar menú inicial si está vacío en Firestore
         const menuSnap = await getDocs(menuColRef);
         if (menuSnap.empty) {
           const batch = writeBatch(db);
@@ -757,15 +993,15 @@
           await batch.commit();
         }
 
-        // Escucha en tiempo real de configuración
         onSnapshot(
           configDocRef,
           (snap) => {
             updateConnectionBadge(true);
             if (snap.exists()) {
-              configState = { ...DEFAULT_CONFIG, ...snap.data() };
+              configState = sanitizeConfig(snap.data());
               saveLocalConfig(configState);
               applyBranding();
+              renderCartPanels();
               if (isAdminLoggedIn && activeAdminTab === "settings") {
                 populateSettingsInputs();
               }
@@ -777,7 +1013,6 @@
           }
         );
 
-        // Escucha en tiempo real del menú
         onSnapshot(
           menuColRef,
           (snap) => {
@@ -799,7 +1034,6 @@
           }
         );
 
-        // Escucha en tiempo real de pedidos
         onSnapshot(
           ordersColRef,
           (snap) => {
@@ -877,11 +1111,16 @@
       const bannerHandle = document.getElementById("banner-tiktok-handle");
       const footerLink = document.getElementById("footer-tiktok-link");
       const footerHandle = document.getElementById("footer-tiktok-handle");
+      const rateInfo = getActiveRateInfo();
+      const bcvBannerEl = document.getElementById("banner-bcv-rate");
+      const rateLabelEl = document.getElementById("banner-rate-label");
 
       if (bannerLink) bannerLink.href = profileUrl;
       if (bannerHandle) bannerHandle.textContent = displayHandle;
       if (footerLink) footerLink.href = profileUrl;
       if (footerHandle) footerHandle.textContent = displayHandle;
+      if (rateLabelEl) rateLabelEl.textContent = rateInfo.label;
+      if (bcvBannerEl) bcvBannerEl.textContent = `Bs. ${rateInfo.rate.toFixed(2)} / $1`;
     }
 
     // ==================== RENDERIZADO DEL MENÚ ====================
@@ -966,8 +1205,6 @@
           `;
         })
         .join("");
-
-      lucide.createIcons();
     }
 
     function renderMenuCard(item) {
@@ -1012,8 +1249,7 @@
                    </div>`
                 : `<button type="button" onclick="addItemToCart('${item.id}')"
                      class="w-full min-h-[42px] px-4 py-2 rounded-xl bg-gradient-to-r from-goldDeep via-goldBase to-goldBright text-obsidian font-bold text-xs sm:text-sm hover:brightness-105 active:scale-[0.99] transition flex items-center justify-center gap-1.5">
-                     <i data-lucide="plus" class="w-4 h-4"></i>
-                     <span>Agregar al Pedido</span>
+                     <span>+ Agregar al Pedido</span>
                    </button>`
             }
           </div>
@@ -1071,12 +1307,14 @@
         const addrEl = document.getElementById(`order-address-${suffix}`);
         const tblEl = document.getElementById(`order-table-${suffix}`);
         const notesEl = document.getElementById(`order-notes-${suffix}`);
-        if (nameEl || addrEl || tblEl || notesEl) {
+        const payEl = document.getElementById(`order-payment-method-${suffix}`);
+        if (nameEl || addrEl || tblEl || notesEl || payEl) {
           snapshots[suffix] = {
             name: nameEl ? nameEl.value : "",
             address: addrEl ? addrEl.value : "",
             table: tblEl ? tblEl.value : "",
-            notes: notesEl ? notesEl.value : ""
+            notes: notesEl ? notesEl.value : "",
+            paymentMethod: payEl ? payEl.value : paymentMethod
           };
         }
       });
@@ -1091,10 +1329,12 @@
         const addrEl = document.getElementById(`order-address-${suffix}`);
         const tblEl = document.getElementById(`order-table-${suffix}`);
         const notesEl = document.getElementById(`order-notes-${suffix}`);
+        const payEl = document.getElementById(`order-payment-method-${suffix}`);
         if (nameEl && snap.name) nameEl.value = snap.name;
         if (addrEl && snap.address) addrEl.value = snap.address;
         if (tblEl && snap.table) tblEl.value = snap.table;
         if (notesEl && snap.notes) notesEl.value = snap.notes;
+        if (payEl && snap.paymentMethod) payEl.value = snap.paymentMethod;
       });
     }
 
@@ -1106,18 +1346,44 @@
       const draftAddress = document.getElementById(`order-address-${suffix}`)?.value ?? "";
       const draftTable = document.getElementById(`order-table-${suffix}`)?.value ?? "";
       const draftNotes = document.getElementById(`order-notes-${suffix}`)?.value ?? "";
+      const draftPay = document.getElementById(`order-payment-method-${suffix}`)?.value ?? paymentMethod;
 
       orderMode = mode;
+      paymentMethod = draftPay;
+      renderCartPanels();
+
+      const nextNameEl = document.getElementById(`order-customer-name-${suffix}`);
+      const nextNotesEl = document.getElementById(`order-notes-${suffix}`);
+      const nextPayEl = document.getElementById(`order-payment-method-${suffix}`);
+      if (nextNameEl && draftName) nextNameEl.value = draftName;
+      if (nextNotesEl && draftNotes) nextNotesEl.value = draftNotes;
+      if (nextPayEl) nextPayEl.value = draftPay;
+      if (mode === "Delivery") {
+        const nextAddrEl = document.getElementById(`order-address-${suffix}`);
+        if (nextAddrEl && draftAddress) nextAddrEl.value = draftAddress;
+      } else if (mode === "Mesa") {
+        const nextTableEl = document.getElementById(`order-table-${suffix}`);
+        if (nextTableEl && draftTable) nextTableEl.value = draftTable;
+      }
+    };
+
+    window.onPaymentMethodChange = function (suffix, selectedMethod) {
+      const draftName = document.getElementById(`order-customer-name-${suffix}`)?.value ?? "";
+      const draftAddress = document.getElementById(`order-address-${suffix}`)?.value ?? "";
+      const draftTable = document.getElementById(`order-table-${suffix}`)?.value ?? "";
+      const draftNotes = document.getElementById(`order-notes-${suffix}`)?.value ?? "";
+
+      paymentMethod = selectedMethod;
       renderCartPanels();
 
       const nextNameEl = document.getElementById(`order-customer-name-${suffix}`);
       const nextNotesEl = document.getElementById(`order-notes-${suffix}`);
       if (nextNameEl && draftName) nextNameEl.value = draftName;
       if (nextNotesEl && draftNotes) nextNotesEl.value = draftNotes;
-      if (mode === "Delivery") {
+      if (orderMode === "Delivery") {
         const nextAddrEl = document.getElementById(`order-address-${suffix}`);
         if (nextAddrEl && draftAddress) nextAddrEl.value = draftAddress;
-      } else if (mode === "Mesa") {
+      } else if (orderMode === "Mesa") {
         const nextTableEl = document.getElementById(`order-table-${suffix}`);
         if (nextTableEl && draftTable) nextTableEl.value = draftTable;
       }
@@ -1134,6 +1400,10 @@
     function buildCartMarkup(suffix) {
       const subtotal = getCartSubtotal();
       const totalCount = getCartTotalCount();
+      const rateInfo = getActiveRateInfo();
+      const rate = rateInfo.rate;
+      const totalBs = subtotal * rate;
+      const isBsPayment = isBolivarMethod(paymentMethod);
 
       const modeButtons = ["Delivery", "Retiro Local", "Mesa"]
         .map((mode) => {
@@ -1151,6 +1421,37 @@
         })
         .join("");
 
+      const paymentOptionsHTML = PAYMENT_METHODS.map((pm) => {
+        const selected = paymentMethod === pm ? "selected" : "";
+        return `<option value="${pm}" ${selected}>${pm}</option>`;
+      }).join("");
+
+      const rateSummaryHTML = `
+        <div class="rounded-2xl bg-obsidian/85 border border-goldBase/25 p-3 space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-goldBright">
+              ${rateInfo.isCustom ? "Recibe a Tasa Personalizada" : "Recibe a Tasa BCV"}
+            </span>
+            <span class="text-xs font-extrabold text-goldBright">Bs. ${rate.toFixed(2)} / $1</span>
+          </div>
+          <p class="text-[11px] text-mutedGold/80">
+            ${
+              rateInfo.isCustom
+                ? `Cálculo a tasa personalizada configurada por el local (${paymentMethod}).`
+                : `Cálculo automático diario a Tasa BCV del dólar (${paymentMethod}).`
+            }
+          </p>
+          <div class="pt-1.5 border-t border-goldBase/15 flex items-center justify-between text-xs">
+            <span class="text-mutedGold font-medium">
+              ${isBsPayment ? "Total a pagar en Bs.:" : "Referencia en Bs.:"}
+            </span>
+            <span class="font-extrabold ${isBsPayment ? "text-goldBright" : "text-mutedGold"}">
+              Bs. ${totalBs.toFixed(2)}
+            </span>
+          </div>
+        </div>
+      `;
+
       const itemsMarkup =
         cartItems.length === 0
           ? `<div class="py-8 px-4 text-center rounded-2xl bg-obsidian/60 border border-goldBase/15 space-y-1">
@@ -1164,7 +1465,7 @@
                    <div class="flex items-center justify-between gap-2 p-2.5 rounded-2xl bg-obsidian border border-goldBase/15">
                      <div class="min-w-0 flex-1">
                        <p class="text-xs font-bold text-ivory truncate">${c.name}</p>
-                       <p class="text-[11px] text-goldBase">${formatUSD(c.price)} c/u</p>
+                       <p class="text-[11px] text-goldBase">${formatUSD(c.price)} c/u · <span class="text-mutedGold/75">${formatBs(c.price)}</span></p>
                      </div>
                      <div class="flex items-center gap-1.5 shrink-0">
                        <button type="button" onclick="changeCartQty('${c.id}', -1)"
@@ -1211,7 +1512,10 @@
               <h3 class="font-display-brand text-base font-bold text-goldBright">Tu Pedido</h3>
               <p class="text-[11px] text-mutedGold/70">${totalCount} ${totalCount === 1 ? "artículo" : "artículos"}</p>
             </div>
-            <span class="text-base font-extrabold text-goldBright">${formatUSD(subtotal)}</span>
+            <div class="text-right">
+              <span class="block text-base font-extrabold text-goldBright">${formatUSD(subtotal)}</span>
+              <span class="block text-[11px] text-mutedGold/80">Bs. ${totalBs.toFixed(2)}</span>
+            </div>
           </div>
 
           <!-- Modalidad de entrega -->
@@ -1227,7 +1531,7 @@
           <!-- Ítems del carrito -->
           ${itemsMarkup}
 
-          <!-- Datos del cliente -->
+          <!-- Datos del cliente y método de pago -->
           <div class="space-y-2.5 pt-1">
             <div>
               <label for="order-customer-name-${suffix}" class="block text-[11px] font-semibold text-mutedGold mb-1">
@@ -1240,6 +1544,18 @@
             ${modeFieldHTML}
 
             <div>
+              <label for="order-payment-method-${suffix}" class="block text-[11px] font-semibold text-mutedGold mb-1">
+                Método de Pago *
+              </label>
+              <select id="order-payment-method-${suffix}" onchange="onPaymentMethodChange('${suffix}', this.value)"
+                class="w-full min-h-[40px] px-3 py-2 rounded-xl bg-obsidian border gold-border-subtle text-xs text-ivory focus:outline-none focus:border-goldBright">
+                ${paymentOptionsHTML}
+              </select>
+            </div>
+
+            ${rateSummaryHTML}
+
+            <div>
               <label for="order-notes-${suffix}" class="block text-[11px] font-semibold text-mutedGold mb-1">
                 Notas o salsas (Opcional)
               </label>
@@ -1248,16 +1564,18 @@
             </div>
           </div>
 
-          <!-- Total y botón de WhatsApp -->
+          <!-- Total y botón de envío -->
           <div class="pt-2 border-t border-goldBase/20 space-y-2.5">
             <div class="flex items-center justify-between text-sm">
               <span class="text-mutedGold font-semibold">Total estimado</span>
-              <span class="font-extrabold text-lg text-goldBright">${formatUSD(subtotal)}</span>
+              <div class="text-right">
+                <span class="block font-extrabold text-lg text-goldBright">${formatUSD(subtotal)}</span>
+                <span class="block text-xs font-semibold text-mutedGold/90">Bs. ${totalBs.toFixed(2)}</span>
+              </div>
             </div>
 
             <button type="button" onclick="submitWhatsAppOrder('${suffix}')"
               class="w-full min-h-[46px] px-4 py-3 rounded-2xl bg-[#25D366] hover:bg-[#20bd5a] text-obsidian font-extrabold text-xs sm:text-sm shadow-lg shadow-black/50 active:scale-[0.99] transition flex items-center justify-center gap-2">
-              <i data-lucide="send" class="w-4 h-4 shrink-0"></i>
               <span>Enviar pedido a Restaurante</span>
             </button>
           </div>
@@ -1286,7 +1604,6 @@
       }
 
       restoreCartFormValues(snapshots);
-      lucide.createIcons();
     }
 
     function openWhatsAppFallbackModal(messageText, waUrl) {
@@ -1295,7 +1612,6 @@
       if (txtEl) txtEl.value = messageText;
       if (linkEl) linkEl.href = waUrl;
       document.getElementById("whatsapp-fallback-modal").classList.remove("hidden");
-      lucide.createIcons();
     }
 
     function closeWhatsAppFallbackModal() {
@@ -1319,11 +1635,13 @@
       const notesEl = document.getElementById(`order-notes-${suffix}`);
       const addressEl = document.getElementById(`order-address-${suffix}`);
       const tableEl = document.getElementById(`order-table-${suffix}`);
+      const payEl = document.getElementById(`order-payment-method-${suffix}`);
 
       const customerName = nameEl ? nameEl.value.trim() : "";
       const notes = notesEl ? notesEl.value.trim() : "";
       const address = addressEl ? addressEl.value.trim() : "";
       const tableInfo = tableEl ? tableEl.value.trim() : "";
+      const selectedPayment = payEl ? payEl.value : paymentMethod;
 
       if (!customerName) {
         if (nameEl) nameEl.focus();
@@ -1340,12 +1658,15 @@
       isSubmittingOrder = true;
       try {
         const subtotal = getCartSubtotal();
+        const rateInfo = getActiveRateInfo();
+        const rate = rateInfo.rate;
+        const totalBs = Number((subtotal * rate).toFixed(2));
         const brand = configState.restaurantName || DEFAULT_CONFIG.restaurantName;
         const motto = configState.motto || DEFAULT_CONFIG.motto;
         const phone = (configState.whatsappPhone || DEFAULT_CONFIG.whatsappPhone).replace(/\D/g, "");
 
         const lines = cartItems.map(
-          (c) => `• ${c.qty}x ${c.name} — ${formatUSD(c.price * c.qty)}`
+          (c) => `🔸 ${c.qty}x ${c.name} — ${formatUSD(c.price * c.qty)} (${formatBs(c.price * c.qty)})`
         );
 
         let modeDetail = orderMode;
@@ -1358,11 +1679,14 @@
           ``,
           `👤 *Cliente:* ${customerName}`,
           `🛵 *Modalidad:* ${modeDetail}`,
+          `💳 *Método de pago:* ${selectedPayment}`,
+          `💱 *${rateInfo.label}:* Bs. ${rate.toFixed(2)} / $1`,
           ``,
           `📋 *Detalle del pedido:*`,
           ...lines,
           ``,
-          `💵 *Total:* ${formatUSD(subtotal)}`,
+          `💵 *Total USD:* ${formatUSD(subtotal)}`,
+          `💵 *Total Bs.:* Bs. ${totalBs.toFixed(2)}`,
           ...(notes ? [`📝 *Notas:* ${notes}`] : [])
         ].join("\n");
 
@@ -1372,10 +1696,16 @@
           mode: orderMode,
           address,
           tableInfo,
+          paymentMethod: selectedPayment,
+          bcvRate: rate,
+          officialBcvRate: rateInfo.bcvRate,
+          isCustomRate: rateInfo.isCustom,
+          usesBcvRate: !rateInfo.isCustom,
           notes,
           status: "Pendiente",
           items: cartItems.map((c) => ({ ...c })),
           total: subtotal,
+          totalBs,
           createdAt: new Date().toISOString()
         };
 
@@ -1393,7 +1723,7 @@
         const waUrl = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
         const openedWin = window.open(waUrl, "_blank", "noopener,noreferrer");
         if (!openedWin) {
-          window.location.href = waUrl;
+          openWhatsAppFallbackModal(message, waUrl);
         }
 
         cartItems = [];
@@ -1402,7 +1732,7 @@
         if (isAdminLoggedIn && activeAdminTab === "orders") {
           renderAdminOrders();
         }
-        showToast("Pedido registrado y enviado a WhatsApp.");
+        showToast("Pedido registrado y listo para enviar al restaurante.");
       } finally {
         isSubmittingOrder = false;
       }
@@ -1411,7 +1741,6 @@
     function openMobileCartDrawer() {
       renderCartPanels();
       document.getElementById("mobile-cart-drawer").classList.remove("hidden");
-      lucide.createIcons();
     }
 
     function closeMobileCartDrawer() {
@@ -1489,8 +1818,6 @@
       if (tab === "menu") renderAdminMenu();
       if (tab === "orders") renderAdminOrders();
       if (tab === "settings") populateSettingsInputs();
-
-      lucide.createIcons();
     }
 
     function populateCategorySelects() {
@@ -1540,20 +1867,18 @@
                   ${isAvail ? "Disponible" : "Agotado"}
                 </button>
                 <button type="button" onclick="openEditMenuItem('${item.id}')"
-                  class="min-w-[36px] min-h-[36px] rounded-xl bg-surfaceRaised hover:bg-goldBase/20 text-goldBright flex items-center justify-center transition" title="Editar">
-                  <i data-lucide="pencil" class="w-4 h-4"></i>
+                  class="min-h-[36px] px-3 py-1.5 rounded-xl bg-surfaceRaised hover:bg-goldBase/20 text-goldBright text-xs font-bold transition">
+                  Editar
                 </button>
                 <button type="button" onclick="removeMenuItem('${item.id}')"
-                  class="min-w-[36px] min-h-[36px] rounded-xl bg-red-950/50 hover:bg-red-900/60 text-red-300 flex items-center justify-center transition" title="Eliminar">
-                  <i data-lucide="trash-2" class="w-4 h-4"></i>
+                  class="min-h-[36px] px-3 py-1.5 rounded-xl bg-red-950/50 hover:bg-red-900/60 text-red-300 text-xs font-bold transition">
+                  Eliminar
                 </button>
               </div>
             </div>
           `;
         })
         .join("");
-
-      lucide.createIcons();
     }
 
     async function handleAddMenuItem() {
@@ -1743,6 +2068,8 @@
             ? new Date(ord.createdAt).toLocaleString("es-VE", { dateStyle: "short", timeStyle: "short" })
             : "";
           const itemsSummary = (ord.items || []).map((i) => `${i.qty}x ${i.name}`).join(", ");
+          const orderRate = sanitizeBcvRate(ord.bcvRate || getCurrentBcvRate());
+          const orderBs = Number(ord.totalBs ?? (Number(ord.total || 0) * orderRate));
 
           const actionButtons = ORDER_STATUSES.map((st) => {
             const isSelected = currentStatus === st;
@@ -1764,9 +2091,17 @@
                 <div class="flex items-center gap-2 flex-wrap">
                   <span class="font-bold text-sm text-ivory">${ord.customerName}</span>
                   <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-goldBase/15 text-goldBright">${ord.mode}</span>
+                  ${
+                    ord.paymentMethod
+                      ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-surfaceRaised text-ivory border border-goldBase/25">${ord.paymentMethod}</span>`
+                      : ""
+                  }
                   <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${badgeStyle}">${currentStatus}</span>
                 </div>
-                <span class="font-extrabold text-sm text-goldBright">${formatUSD(ord.total)}</span>
+                <div class="text-right">
+                  <span class="block font-extrabold text-sm text-goldBright">${formatUSD(ord.total)}</span>
+                  <span class="block text-[10px] text-mutedGold/80">Bs. ${orderBs.toFixed(2)} (Tasa ${orderRate.toFixed(2)})</span>
+                </div>
               </div>
               <p class="text-xs text-mutedGold/85">${itemsSummary}</p>
               ${ord.address ? `<p class="text-[11px] text-mutedGold/75">Dirección: ${ord.address}</p>` : ""}
@@ -1777,9 +2112,8 @@
                 <div class="flex items-center gap-1.5 flex-wrap">
                   ${actionButtons}
                   <button type="button" onclick="removeOrder('${ord.id}')" title="Eliminar pedido" aria-label="Eliminar pedido"
-                    class="min-h-[34px] px-2.5 py-1 rounded-xl text-[11px] font-bold bg-red-950/50 hover:bg-red-900/65 text-red-300 border border-red-500/30 flex items-center gap-1 transition">
-                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                    <span>Eliminar</span>
+                    class="min-h-[34px] px-2.5 py-1 rounded-xl text-[11px] font-bold bg-red-950/50 hover:bg-red-900/65 text-red-300 border border-red-500/30 transition">
+                    Eliminar
                   </button>
                 </div>
               </div>
@@ -1787,8 +2121,6 @@
           `;
         })
         .join("");
-
-      lucide.createIcons();
     }
 
     window.setOrderStatus = async function (orderId, nextStatus) {
@@ -1832,11 +2164,21 @@
     };
 
     function populateSettingsInputs() {
+      const rateInfo = getActiveRateInfo();
+      const syncDateLabel = configState.lastBcvSyncDate
+        ? `BCV oficial: Bs. ${rateInfo.bcvRate.toFixed(2)} / $1 (Act. ${configState.lastBcvSyncDate})`
+        : `BCV oficial: Bs. ${rateInfo.bcvRate.toFixed(2)} / $1`;
+
       document.getElementById("cfg-restaurant-name").value = configState.restaurantName || DEFAULT_CONFIG.restaurantName;
       document.getElementById("cfg-motto").value = configState.motto || DEFAULT_CONFIG.motto;
       document.getElementById("cfg-whatsapp").value = configState.whatsappPhone || DEFAULT_CONFIG.whatsappPhone;
       document.getElementById("cfg-tiktok").value = `@${normalizeTiktokHandle(configState.tiktokHandle)}`;
       document.getElementById("cfg-pin").value = configState.adminPin || DEFAULT_CONFIG.adminPin;
+      document.getElementById("cfg-rate-mode").value = rateInfo.isCustom ? "custom" : "bcv";
+      document.getElementById("cfg-custom-rate").value = rateInfo.customRate.toFixed(2);
+      document.getElementById("cfg-auto-bcv").checked = configState.autoSyncBcv !== false;
+      const syncEl = document.getElementById("admin-bcv-last-sync");
+      if (syncEl) syncEl.textContent = syncDateLabel;
     }
 
     async function handleSaveSettings() {
@@ -1845,16 +2187,33 @@
       const whatsappPhone = document.getElementById("cfg-whatsapp").value.replace(/\D/g, "") || DEFAULT_CONFIG.whatsappPhone;
       const tiktokHandle = `@${normalizeTiktokHandle(document.getElementById("cfg-tiktok").value)}`;
       const adminPin = document.getElementById("cfg-pin").value.trim() || DEFAULT_CONFIG.adminPin;
+      const useCustomRate = document.getElementById("cfg-rate-mode").value === "custom";
+      const customRate = sanitizeRateValue(
+        document.getElementById("cfg-custom-rate").value,
+        configState.bcvRate
+      );
+      const autoSyncBcv = Boolean(document.getElementById("cfg-auto-bcv").checked);
 
       if (whatsappPhone.length < 8) {
         showToast("Ingresa un número de WhatsApp válido con código de país.", "error");
         return;
       }
 
-      const nextConfig = { restaurantName, motto, whatsappPhone, tiktokHandle, adminPin };
+      const nextConfig = sanitizeConfig({
+        restaurantName,
+        motto,
+        whatsappPhone,
+        tiktokHandle,
+        adminPin,
+        customRate,
+        useCustomRate,
+        autoSyncBcv
+      });
       configState = nextConfig;
       saveLocalConfig(nextConfig);
       applyBranding();
+      renderCartPanels();
+      populateSettingsInputs();
 
       if (isCloudConnected && configDocRef) {
         try {
@@ -1864,7 +2223,11 @@
         }
       }
 
-      showToast("Configuración del restaurante guardada.");
+      showToast(
+        useCustomRate
+          ? `Tasa personalizada guardada: Bs. ${customRate.toFixed(2)} / $1.`
+          : "Configuración guardada usando Tasa Oficial BCV."
+      );
     }
 
     async function handleRestoreDefaultMenu() {
@@ -1892,9 +2255,19 @@
 
     // ==================== EVENTOS INICIALES ====================
 
-    document.addEventListener("DOMContentLoaded", () => {
+    function startApp() {
       renderStorefront();
       initFirebaseSync();
+      checkDailyBcvSync(false);
+      scheduleDailyBcvWatcher();
+
+      document.getElementById("btn-sync-bcv-now").addEventListener("click", () => fetchOfficialBcvRate(true));
+      document.getElementById("btn-use-bcv-rate").addEventListener("click", async () => {
+        document.getElementById("cfg-rate-mode").value = "bcv";
+        const latestRate = await fetchOfficialBcvRate(true);
+        document.getElementById("cfg-custom-rate").value = latestRate.toFixed(2);
+        await handleSaveSettings();
+      });
 
       document.getElementById("menu-search-input").addEventListener("input", (e) => {
         searchQuery = e.target.value || "";
@@ -1948,9 +2321,13 @@
           renderAdminOrders();
         });
       });
+    }
 
-      lucide.createIcons();
-    });
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", startApp);
+    } else {
+      startApp();
+    }
   </script>
 </body>
 </html>
