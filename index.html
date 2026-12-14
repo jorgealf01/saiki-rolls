@@ -1,0 +1,1634 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saiki Rolls | Vivir la vida a tu lado, Es otro rollo</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#09090b',
+            surface: '#121216',
+            card: '#18181f',
+            gold: {
+              light: '#FDE68A',
+              DEFAULT: '#D4AF37',
+              bright: '#F59E0B',
+              dark: '#92400E',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #09090b;
+      color: #f4f4f5;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+    .font-brand {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #fde68a 0%, #d4af37 50%, #f59e0b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .gold-border {
+      border-color: rgba(212, 175, 55, 0.28);
+    }
+    .gold-glow {
+      box-shadow: 0 10px 30px -10px rgba(212, 175, 55, 0.22);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-obsidian text-zinc-100 selection:bg-amber-400 selection:text-black">
+
+  <!-- Toast Notification Banner -->
+  <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 w-[92%] max-w-sm pointer-events-none"></div>
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="relative bg-gradient-to-b from-[#16130c] via-[#0e0e12] to-obsidian border-b gold-border pt-6 pb-5 px-4 sm:px-6">
+    <div class="max-w-5xl mx-auto">
+      <div class="flex items-center justify-between gap-3">
+        <!-- Brand Logo + Title + Motto -->
+        <div class="flex items-center gap-3.5 min-w-0">
+          <!-- Custom Golden Phoenix & Sushi Roll SVG Emblem -->
+          <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-amber-500/20 via-yellow-500/10 to-black border border-amber-400/40 flex items-center justify-center shrink-0 gold-glow">
+            <svg class="w-10 h-10 sm:w-11 sm:h-11" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="phoenixGold" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FDE68A" />
+                  <stop offset="50%" stop-color="#D4AF37" />
+                  <stop offset="100%" stop-color="#B45309" />
+                </linearGradient>
+              </defs>
+              <!-- Phoenix Wings Outer Arc -->
+              <path d="M12 34C8 23 14 11 26 8C22 14 22 20 26 24C19 23 16 28 18 35" stroke="url(#phoenixGold)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M52 34C56 23 50 11 38 8C42 14 42 20 38 24C45 23 48 28 46 35" stroke="url(#phoenixGold)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+              <!-- Phoenix Crest & Head -->
+              <path d="M32 6C35 10 36 15 32 19C28 15 29 10 32 6Z" fill="url(#phoenixGold)" />
+              <path d="M27 18C30 16 34 16 37 18" stroke="url(#phoenixGold)" stroke-width="2" stroke-linecap="round" />
+              <!-- Sushi Roll Centerpiece -->
+              <rect x="20" y="28" width="24" height="16" rx="8" fill="#18181F" stroke="url(#phoenixGold)" stroke-width="2.4" />
+              <circle cx="28" cy="36" r="4.2" stroke="url(#phoenixGold)" stroke-width="1.8" />
+              <circle cx="28" cy="36" r="1.6" fill="#F59E0B" />
+              <path d="M36 32.5C38.5 32.5 40 34 40 36C40 38 38.5 39.5 36 39.5" stroke="url(#phoenixGold)" stroke-width="1.8" stroke-linecap="round" />
+              <!-- Chopsticks Crossing -->
+              <line x1="12" y1="50" x2="52" y2="44" stroke="url(#phoenixGold)" stroke-width="2" stroke-linecap="round" />
+              <line x1="14" y1="54" x2="50" y2="49" stroke="url(#phoenixGold)" stroke-width="1.6" stroke-linecap="round" opacity="0.8" />
+            </svg>
+          </div>
+
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="font-brand text-2xl sm:text-3xl font-extrabold tracking-wide gold-gradient-text leading-none">
+                SAIKI ROLLS
+              </h1>
+              <span class="hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-400/10 text-amber-300 border border-amber-400/30">
+                Sushi &amp; Fusión
+              </span>
+            </div>
+            <p id="header-motto" class="text-xs sm:text-sm italic text-amber-200/90 font-medium mt-1 truncate">
+              “Vivir la vida a tu lado, Es otro rollo”
+            </p>
+            <div class="flex items-center gap-3 mt-1.5 text-[11px] text-zinc-400">
+              <span id="header-social" class="inline-flex items-center gap-1 text-zinc-300 font-medium">
+                <svg class="w-3.5 h-3.5 text-amber-400" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+                @SAIKIROLLS
+              </span>
+              <span class="text-zinc-600">•</span>
+              <span class="text-emerald-400 font-medium flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                Pedidos Online
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Header Right Actions: Cart (Desktop) + Admin -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="btn-header-cart" type="button" onclick="openCartDrawer()"
+            class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-black font-bold text-xs transition shadow-md">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            <span>Mi Pedido</span>
+            <span id="header-cart-badge" class="px-1.5 py-0.5 rounded-md bg-black text-amber-300 text-[11px] font-extrabold">0</span>
+          </button>
+
+          <button id="btn-open-admin" type="button" onclick="openAdminModal()" title="Panel Administrativo"
+            class="p-2.5 sm:px-3 sm:py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border gold-border text-amber-300 text-xs font-semibold transition flex items-center gap-1.5">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span class="hidden md:inline">Admin</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== STICKY CATEGORY & SEARCH BAR ==================== -->
+  <div id="menu-controls-bar" class="sticky top-0 z-30 bg-obsidian/95 backdrop-blur-md border-b border-zinc-800/90 px-4 sm:px-6 py-3">
+    <div class="max-w-5xl mx-auto space-y-2.5">
+      <!-- Search Input -->
+      <div class="relative">
+        <svg class="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input id="search-input" type="search" placeholder="Buscar roll, combo, arroz chino, ingrediente..."
+          class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-surface border border-zinc-800 focus:border-amber-400/70 focus:outline-none text-xs sm:text-sm text-zinc-100 placeholder-zinc-500 transition" />
+      </div>
+
+      <!-- Horizontal Category Pills -->
+      <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN MENU CATALOG ==================== -->
+  <main id="catalog-view" class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 pt-5 pb-28">
+    <!-- Highlight Banner -->
+    <div class="mb-5 p-3.5 rounded-2xl bg-gradient-to-r from-amber-500/12 via-zinc-900 to-zinc-900 border gold-border flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 text-xs text-zinc-300">
+        <span class="text-base">🥢</span>
+        <span>Selecciona tus platos favoritos, elige variantes (1 o 2 personas, Frío o Crocante) y envía tu orden directo a nuestro <strong>WhatsApp</strong>.</span>
+      </div>
+      <span class="hidden sm:inline-block text-[11px] font-bold text-amber-300 bg-amber-400/10 border border-amber-400/30 px-2.5 py-1 rounded-lg shrink-0">
+        Precios en $ USD
+      </span>
+    </div>
+
+    <!-- Menu Grid / Sections -->
+    <div id="menu-sections-container" class="space-y-8">
+      <!-- Rendered dynamically -->
+    </div>
+  </main>
+
+  <!-- ==================== ADMIN PANEL VIEW (HIDDEN BY DEFAULT) ==================== -->
+  <section id="admin-view" class="hidden flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 pt-5 pb-16 animate-fade-up">
+    <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b gold-border">
+      <div>
+        <span class="text-[11px] font-bold uppercase tracking-widest text-amber-400">Panel de Gestión</span>
+        <h2 class="font-brand text-2xl font-bold text-white">Administración Saiki Rolls</h2>
+      </div>
+      <button type="button" onclick="exitAdminView()"
+        class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-black font-bold text-xs transition flex items-center gap-1.5">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        <span>Volver al Menú</span>
+      </button>
+    </div>
+
+    <!-- Admin Tabs -->
+    <div class="grid grid-cols-3 gap-2 p-1.5 rounded-2xl bg-surface border border-zinc-800 mb-6">
+      <button type="button" data-admin-tab="menu" onclick="switchAdminTab('menu')"
+        class="admin-tab-btn py-2.5 px-3 rounded-xl text-xs font-bold bg-amber-400 text-black transition">
+        Menú y Precios
+      </button>
+      <button type="button" data-admin-tab="orders" onclick="switchAdminTab('orders')"
+        class="admin-tab-btn py-2.5 px-3 rounded-xl text-xs font-semibold text-zinc-400 hover:text-white transition">
+        Pedidos (<span id="admin-orders-badge">0</span>)
+      </button>
+      <button type="button" data-admin-tab="settings" onclick="switchAdminTab('settings')"
+        class="admin-tab-btn py-2.5 px-3 rounded-xl text-xs font-semibold text-zinc-400 hover:text-white transition">
+        Configuración
+      </button>
+    </div>
+
+    <!-- ADMIN TAB 1: MENU & PRICES -->
+    <div id="admin-panel-menu" class="space-y-6">
+      <!-- Add New Item Form -->
+      <div class="bg-surface border gold-border rounded-2xl p-4 sm:p-5">
+        <h3 class="text-sm font-bold text-amber-300 mb-3 flex items-center gap-2">
+          <span>+ Agregar Nuevo Plato o Bebida</span>
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+          <select id="new-item-category"
+            class="px-3 py-2.5 rounded-xl bg-card border border-zinc-700 text-xs text-zinc-100 focus:border-amber-400 focus:outline-none">
+            <option value="Entradas">Entradas</option>
+            <option value="Rolls Clásicos">Rolls Clásicos</option>
+            <option value="Rolls Especiales">Rolls Especiales</option>
+            <option value="Combos y Barcos">Combos y Barcos</option>
+            <option value="Arroz Chino">Arroz Chino</option>
+            <option value="Papas Fritas">Papas Fritas</option>
+            <option value="Bebidas">Bebidas</option>
+          </select>
+          <input id="new-item-name" type="text" placeholder="Nombre del plato (ej. Jugo de Parchita)"
+            class="sm:col-span-2 px-3 py-2.5 rounded-xl bg-card border border-zinc-700 text-xs text-zinc-100 focus:border-amber-400 focus:outline-none" />
+          <input id="new-item-price" type="number" step="0.5" min="0" placeholder="Precio $ (ej. 3.5)"
+            class="px-3 py-2.5 rounded-xl bg-card border border-zinc-700 text-xs text-zinc-100 focus:border-amber-400 focus:outline-none" />
+        </div>
+        <div class="flex flex-col sm:flex-row gap-3 mt-3">
+          <input id="new-item-desc" type="text" placeholder="Descripción o ingredientes..."
+            class="flex-1 px-3 py-2.5 rounded-xl bg-card border border-zinc-700 text-xs text-zinc-100 focus:border-amber-400 focus:outline-none" />
+          <button type="button" onclick="adminAddMenuItem()"
+            class="px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-black font-bold text-xs transition shrink-0">
+            Guardar en Menú
+          </button>
+        </div>
+      </div>
+
+      <!-- Filter Admin Menu -->
+      <div class="flex items-center justify-between gap-2 flex-wrap">
+        <p class="text-xs text-zinc-400">Edita precios directamente (incluyendo <strong class="text-amber-300">Papas Fritas</strong> y <strong class="text-amber-300">Bebidas</strong>) o marca platos como agotados.</p>
+        <select id="admin-filter-cat" onchange="renderAdminMenuList()"
+          class="px-3 py-2 rounded-xl bg-surface border border-zinc-700 text-xs text-zinc-200">
+          <option value="ALL">Todas las categorías</option>
+          <option value="Entradas">Entradas</option>
+          <option value="Rolls Clásicos">Rolls Clásicos</option>
+          <option value="Rolls Especiales">Rolls Especiales</option>
+          <option value="Combos y Barcos">Combos y Barcos</option>
+          <option value="Arroz Chino">Arroz Chino</option>
+          <option value="Papas Fritas">Papas Fritas</option>
+          <option value="Bebidas">Bebidas</option>
+        </select>
+      </div>
+
+      <div id="admin-menu-list" class="space-y-3">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+
+    <!-- ADMIN TAB 2: ORDERS HISTORY -->
+    <div id="admin-panel-orders" class="hidden space-y-4">
+      <div class="flex items-center justify-between">
+        <p class="text-xs text-zinc-400">Historial de pedidos generados desde el menú web.</p>
+        <button type="button" onclick="clearAdminOrders()"
+          class="px-3 py-1.5 rounded-lg bg-red-950/60 hover:bg-red-900/60 border border-red-800/50 text-red-300 text-xs font-semibold transition">
+          Limpiar historial
+        </button>
+      </div>
+      <div id="admin-orders-list" class="space-y-3">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+
+    <!-- ADMIN TAB 3: SETTINGS -->
+    <div id="admin-panel-settings" class="hidden space-y-5">
+      <div class="bg-surface border gold-border rounded-2xl p-5 space-y-4">
+        <h3 class="text-sm font-bold text-amber-300">Datos de Contacto y Marca</h3>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-zinc-300 mb-1.5">
+              Número de WhatsApp de Pedidos (con código país, sin +)
+            </label>
+            <input id="cfg-whatsapp" type="text" placeholder="584142945334"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-card border border-zinc-700 text-xs text-zinc-100 focus:border-amber-400 focus:outline-none" />
+            <p class="text-[11px] text-amber-300/80 mt-1">
+              * Actualmente configurado con número de prueba. Cámbialo por el definitivo del local cuando esté listo.
+            </p>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-zinc-300 mb-1.5">
+              Usuario TikTok / Instagram
+            </label>
+            <input id="cfg-social" type="text" placeholder="@SAIKIROLLS"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-card border border-zinc-700 text-xs text-zinc-100 focus:border-amber-400 focus:outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-zinc-300 mb-1.5">
+            Lema del Restaurante
+          </label>
+          <input id="cfg-motto" type="text" placeholder="Vivir la vida a tu lado, Es otro rollo"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-card border border-zinc-700 text-xs text-zinc-100 focus:border-amber-400 focus:outline-none" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-zinc-300 mb-1.5">
+            Nota informativa de Delivery / Horario
+          </label>
+          <input id="cfg-delivery-note" type="text" placeholder="Ej. Delivery disponible en toda la zona. Costo según distancia."
+            class="w-full px-3.5 py-2.5 rounded-xl bg-card border border-zinc-700 text-xs text-zinc-100 focus:border-amber-400 focus:outline-none" />
+        </div>
+
+        <div class="pt-2 border-t border-zinc-800 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <label class="text-xs font-semibold text-zinc-300">Nuevo PIN Admin:</label>
+            <input id="cfg-pin" type="password" maxlength="6" placeholder="Ej. 2026"
+              class="w-28 px-3 py-2 rounded-xl bg-card border border-zinc-700 text-xs text-zinc-100 focus:border-amber-400 focus:outline-none" />
+          </div>
+
+          <button type="button" onclick="saveAdminSettings()"
+            class="px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-black font-bold text-xs transition">
+            Guardar Configuración
+          </button>
+        </div>
+      </div>
+
+      <!-- Reset Menu Data -->
+      <div class="bg-surface border border-zinc-800 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h4 class="text-xs font-bold text-zinc-200">Restaurar menú original de Saiki Rolls</h4>
+          <p class="text-[11px] text-zinc-400">Vuelve a cargar los platos y precios iniciales de las cartas.</p>
+        </div>
+        <button type="button" onclick="resetDefaultMenu()"
+          class="px-4 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-semibold transition">
+          Restaurar fábrica
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-surface border-t border-zinc-800/80 py-6 px-4 text-center text-xs text-zinc-400 mt-auto">
+    <p class="font-brand text-base font-bold gold-gradient-text">SAIKI ROLLS</p>
+    <p id="footer-motto" class="italic text-amber-200/80 mt-0.5">“Vivir la vida a tu lado, Es otro rollo”</p>
+    <p class="text-[11px] text-zinc-500 mt-2">© 2026 Saiki Rolls · <span id="footer-social">@SAIKIROLLS</span> · PIN Admin: <span class="font-mono text-zinc-400">2026</span></p>
+  </footer>
+
+  <!-- ==================== FLOATING MOBILE CART BAR ==================== -->
+  <div id="floating-cart-bar" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-30 w-[94%] max-w-md">
+    <button type="button" onclick="openCartDrawer()"
+      class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 text-black font-extrabold text-sm shadow-2xl shadow-amber-500/30 flex items-center justify-between active:scale-[0.99] transition">
+      <div class="flex items-center gap-2.5">
+        <span id="floating-cart-count" class="w-7 h-7 rounded-xl bg-black text-amber-300 text-xs font-extrabold flex items-center justify-center">0</span>
+        <span>Ver Mi Pedido</span>
+      </div>
+      <span id="floating-cart-total" class="text-base font-extrabold">$0.00</span>
+    </button>
+  </div>
+
+  <!-- ==================== SLIDE-OVER CART DRAWER ==================== -->
+  <div id="cart-drawer-overlay" class="hidden fixed inset-0 bg-black/75 backdrop-blur-xs z-40 flex justify-end">
+    <div class="w-full max-w-md bg-surface h-full flex flex-col border-l gold-border shadow-2xl animate-fade-up">
+      <!-- Drawer Header -->
+      <div class="px-5 py-4 border-b border-zinc-800 flex items-center justify-between">
+        <div>
+          <h2 class="font-brand text-xl font-bold gold-gradient-text">Tu Pedido</h2>
+          <p class="text-[11px] text-zinc-400">Saiki Rolls · Confirmación vía WhatsApp</p>
+        </div>
+        <button type="button" onclick="closeCartDrawer()"
+          class="p-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-300 transition" aria-label="Cerrar carrito">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <!-- Drawer Body (Scrollable) -->
+      <div class="flex-1 overflow-y-auto px-5 py-4 space-y-5">
+        <!-- Cart Items List -->
+        <div id="cart-items-container" class="space-y-3">
+          <!-- Rendered dynamically -->
+        </div>
+
+        <!-- Order Modality & Customer Details -->
+        <div id="checkout-form-section" class="hidden space-y-4 pt-4 border-t border-zinc-800">
+          <!-- Modality Tabs -->
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-amber-300 mb-2">
+              1. Modalidad de entrega
+            </label>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" data-modality="Delivery" onclick="setOrderModality('Delivery')"
+                class="modality-btn py-2.5 px-2 rounded-xl border text-xs font-bold bg-amber-400 text-black border-amber-400 transition">
+                🛵 Delivery
+              </button>
+              <button type="button" data-modality="Retiro en Local" onclick="setOrderModality('Retiro en Local')"
+                class="modality-btn py-2.5 px-2 rounded-xl border text-xs font-semibold bg-card text-zinc-300 border-zinc-700 hover:border-amber-400/50 transition">
+                🥡 Retiro Local
+              </button>
+              <button type="button" data-modality="Consumo en Mesa" onclick="setOrderModality('Consumo en Mesa')"
+                class="modality-btn py-2.5 px-2 rounded-xl border text-xs font-semibold bg-card text-zinc-300 border-zinc-700 hover:border-amber-400/50 transition">
+                🍽️ En Mesa
+              </button>
+            </div>
+            <p id="cart-delivery-note" class="text-[11px] text-zinc-400 mt-1.5"></p>
+          </div>
+
+          <!-- Customer Inputs -->
+          <div class="space-y-3">
+            <div>
+              <label for="order-client-name" class="block text-xs font-semibold text-zinc-300 mb-1">
+                Tu Nombre <span class="text-amber-400">*</span>
+              </label>
+              <input id="order-client-name" type="text" placeholder="Ej. Carlos Rodríguez"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-card border border-zinc-700 focus:border-amber-400 focus:outline-none text-xs text-zinc-100" />
+            </div>
+
+            <div id="field-address-group">
+              <label for="order-address" class="block text-xs font-semibold text-zinc-300 mb-1">
+                Dirección exacta / Punto de referencia <span class="text-amber-400">*</span>
+              </label>
+              <textarea id="order-address" rows="2" placeholder="Ej. Urbanización, calle, edificio o punto de referencia..."
+                class="w-full px-3.5 py-2 rounded-xl bg-card border border-zinc-700 focus:border-amber-400 focus:outline-none text-xs text-zinc-100 resize-none"></textarea>
+            </div>
+
+            <div id="field-table-group" class="hidden">
+              <label for="order-table-time" class="block text-xs font-semibold text-zinc-300 mb-1">
+                Número de Mesa o Hora estimada de retiro
+              </label>
+              <input id="order-table-time" type="text" placeholder="Ej. Mesa 4 / Paso en 25 min"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-card border border-zinc-700 focus:border-amber-400 focus:outline-none text-xs text-zinc-100" />
+            </div>
+
+            <div>
+              <label for="order-payment" class="block text-xs font-semibold text-zinc-300 mb-1">
+                Método de Pago
+              </label>
+              <select id="order-payment"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-card border border-zinc-700 focus:border-amber-400 focus:outline-none text-xs text-zinc-100">
+                <option value="Efectivo ($)">Efectivo ($)</option>
+                <option value="Pago Móvil">Pago Móvil</option>
+                <option value="Zelle">Zelle</option>
+                <option value="Punto de Venta">Punto de Venta</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="order-general-note" class="block text-xs font-semibold text-zinc-300 mb-1">
+                Nota adicional (Salsas, cubiertos, cambio...)
+              </label>
+              <input id="order-general-note" type="text" placeholder="Ej. Extra salsa soya y teriyaki, por favor"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-card border border-zinc-700 focus:border-amber-400 focus:outline-none text-xs text-zinc-100" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Drawer Footer -->
+      <div id="cart-drawer-footer" class="hidden p-5 border-t border-zinc-800 bg-obsidian space-y-3">
+        <div class="flex items-center justify-between text-sm">
+          <span class="text-zinc-400 font-medium">Total estimado:</span>
+          <span id="drawer-total-price" class="text-xl font-extrabold text-amber-300">$0.00</span>
+        </div>
+        <p id="drawer-tbd-warning" class="hidden text-[11px] text-amber-300/90 bg-amber-500/10 border border-amber-500/30 px-3 py-2 rounded-xl">
+          * Incluye ítems con precio “A consultar”, el local te confirmará el monto exacto por WhatsApp.
+        </p>
+        <button type="button" onclick="submitOrderToWhatsApp()"
+          class="w-full py-3.5 px-5 rounded-2xl bg-[#25D366] hover:bg-[#20bd5a] text-black font-extrabold text-sm shadow-lg shadow-[#25D366]/20 flex items-center justify-center gap-2 transition active:scale-[0.99]">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+          <span>Enviar Pedido por WhatsApp</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ADMIN PIN MODAL ==================== -->
+  <div id="admin-pin-modal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+    <div class="bg-surface border gold-border w-full max-w-xs rounded-3xl p-6 text-center shadow-2xl animate-fade-up">
+      <div class="w-12 h-12 rounded-2xl bg-amber-400/15 border border-amber-400/40 text-amber-300 flex items-center justify-center mx-auto mb-3">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      </div>
+      <h3 class="font-brand text-xl font-bold text-white">Acceso Administrador</h3>
+      <p class="text-xs text-zinc-400 mt-1 mb-4">Ingresa el PIN para editar precios, platos y WhatsApp.</p>
+
+      <input id="admin-pin-input" type="password" inputmode="numeric" maxlength="6" placeholder="••••"
+        class="w-full text-center tracking-[0.5em] text-lg font-bold py-3 rounded-2xl bg-card border border-zinc-700 focus:border-amber-400 focus:outline-none text-white mb-2" />
+      <p class="text-[11px] text-amber-300/80 mb-4">PIN por defecto: <strong>2026</strong></p>
+
+      <div class="flex gap-2">
+        <button type="button" onclick="closeAdminModal()"
+          class="flex-1 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-semibold transition">
+          Cancelar
+        </button>
+        <button type="button" onclick="verifyAdminPin()"
+          class="flex-1 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-black text-xs font-bold transition">
+          Entrar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    /**
+     * ============================================================================
+     * SAIKI ROLLS — SISTEMA DE MENÚ DIGITAL Y PEDIDOS POR WHATSAPP
+     * Lema: "Vivir la vida a tu lado, Es otro rollo"
+     * ============================================================================
+     * CONEXIÓN FUTURA A FIREBASE FIRESTORE:
+     * Cuando crees el proyecto de Firebase para Saiki Rolls, reemplaza las funciones
+     * loadStore() y saveStore() con Firestore (colecciones: 'menuItems', 'orders',
+     * 'settings/general') manteniendo exactamente esta misma estructura de datos.
+     * ============================================================================
+     */
+
+    const STORAGE_KEYS = {
+      MENU: 'saiki_rolls_menu_v1',
+      SETTINGS: 'saiki_rolls_settings_v1',
+      ORDERS: 'saiki_rolls_orders_v1',
+    };
+
+    const CATEGORIES = [
+      'Todos',
+      'Entradas',
+      'Rolls Clásicos',
+      'Rolls Especiales',
+      'Combos y Barcos',
+      'Arroz Chino',
+      'Papas Fritas',
+      'Bebidas',
+    ];
+
+    const DEFAULT_SETTINGS = {
+      whatsappPhone: '584142945334', // Número de prueba editable en Admin -> Configuración
+      motto: 'Vivir la vida a tu lado, Es otro rollo',
+      socialHandle: '@SAIKIROLLS',
+      deliveryNote: 'Delivery disponible en la zona. El costo de envío se confirma según tu ubicación.',
+      adminPin: '2026',
+    };
+
+    const DEFAULT_MENU = [
+      // 1. ENTRADAS
+      {
+        id: 'ent-1',
+        category: 'Entradas',
+        name: 'Koni Crunch',
+        description: 'Palitos de cangrejo crujientes con salsa de la casa.',
+        price: 5.0,
+        available: true,
+      },
+      {
+        id: 'ent-2',
+        category: 'Entradas',
+        name: 'Ebby Fry Crunch',
+        description: 'Camarones crujientes con salsa de la casa.',
+        price: 5.0,
+        available: true,
+      },
+      {
+        id: 'ent-3',
+        category: 'Entradas',
+        name: 'Hot Dog de Sushi',
+        description: 'Relleno de palitos de cangrejo, aguacate, queso crema y topping de ensalada dinamita y camarón crujiente, sin cortar.',
+        price: 10.0,
+        badge: 'Especial',
+        available: true,
+      },
+      {
+        id: 'ent-4',
+        category: 'Entradas',
+        name: 'Conuites de Salmon Crunch',
+        description: 'Salmón crujiente con topping de queso crema.',
+        price: 6.0,
+        available: true,
+      },
+
+      // 2. ROLLS CLÁSICOS
+      {
+        id: 'rc-1',
+        category: 'Rolls Clásicos',
+        name: 'Ebby Rolls',
+        description: 'Camarón, queso crema, cebollín, empanizado “Crippy”.',
+        price: 7.5,
+        available: true,
+      },
+      {
+        id: 'rc-2',
+        category: 'Rolls Clásicos',
+        name: 'California Rolls',
+        description: 'Uramaki, palito de cangrejo, queso crema, aguacate, pepino y zanahoria.',
+        price: 7.5,
+        available: true,
+      },
+      {
+        id: 'rc-3',
+        category: 'Rolls Clásicos',
+        name: 'Chicken Rolls',
+        description: 'Pollo crujiente, queso crema y cebollín “Crippy”.',
+        price: 7.5,
+        available: true,
+      },
+      {
+        id: 'rc-4',
+        category: 'Rolls Clásicos',
+        name: 'Ebby Crunch',
+        description: 'Palito de cangrejo, queso crema, cebollín, empanizado “Crippy”, topping de dinamita.',
+        price: 7.5,
+        available: true,
+      },
+      {
+        id: 'rc-5',
+        category: 'Rolls Clásicos',
+        name: 'Platano Rolls',
+        description: 'Camarón, queso crema, aguacate, envuelto en plátano.',
+        badge: 'Rollo frío',
+        price: 7.5,
+        available: true,
+      },
+
+      // 3. ROLLS ESPECIALES
+      {
+        id: 're-1',
+        category: 'Rolls Especiales',
+        name: 'Alaska Rolls',
+        description: 'Relleno de salmón crippy, queso crema, aguacate, con topping de camarón crujiente.',
+        price: 14.0,
+        available: true,
+      },
+      {
+        id: 're-2',
+        category: 'Rolls Especiales',
+        name: 'Fuji Rolls',
+        description: 'Relleno de palitos de cangrejo crocante, queso crema y cebollín, con topping de cangrejo crocante y salsa fuji.',
+        price: 12.0,
+        available: true,
+      },
+      {
+        id: 're-3',
+        category: 'Rolls Especiales',
+        name: 'Matsury Rolls',
+        description: 'Atún crocante, queso crema, topping de ensalada dinamita.',
+        badge: 'Frío o Crocante',
+        options: ['Frío', 'Crocante'],
+        price: 14.0,
+        available: true,
+      },
+      {
+        id: 're-4',
+        category: 'Rolls Especiales',
+        name: 'Tempura Rolls',
+        description: 'Rolls a base de láminas de plátano, salmón, camarón y surimi.',
+        price: 14.0,
+        available: true,
+      },
+      {
+        id: 're-5',
+        category: 'Rolls Especiales',
+        name: 'Pulpo Rolls',
+        description: 'Pulpo, queso crema, cebollín, envuelto en camarón.',
+        price: 13.0,
+        available: true,
+      },
+
+      // 4. COMBOS Y BARCOS
+      {
+        id: 'cb-1',
+        category: 'Combos y Barcos',
+        name: 'Combo 1 (20 Rolls Especiales)',
+        description: 'Incluye Plátano Rolls (Camarón, queso crema, aguacate) y Chicken Rolls (Pollo crocante, queso crema, cebollín) + Refresco incluido.',
+        badge: 'Refresco incluido',
+        price: 17.0,
+        available: true,
+      },
+      {
+        id: 'cb-2',
+        category: 'Combos y Barcos',
+        name: 'Combo 2 (40 Rolls Especiales)',
+        description: 'Incluye Eddy Crunch, Matsury Rolls, Eddy Rolls y Pulpo Rolls + Refresco incluido.',
+        badge: 'Refresco incluido',
+        price: 33.0,
+        available: true,
+      },
+      {
+        id: 'cb-3',
+        category: 'Combos y Barcos',
+        name: 'Combo 3 (60 Cortes Surtidos)',
+        description: 'Camarón, Pulpo, Pollo, Atún, Kanikama y Salmón con queso crema y cebollín + 2 Refrescos incluidos.',
+        badge: '2 Refrescos incluidos',
+        price: 60.0,
+        available: true,
+      },
+
+      // 5. ARROZ CHINO
+      {
+        id: 'ac-1',
+        category: 'Arroz Chino',
+        name: 'Arroz Sencillo',
+        description: 'Pollo, chuleta ahumada, raíz china, maíz, zanahoria, cebollín, pimentón, cebolla.',
+        variants: [
+          { label: '1 Persona', price: 6.0 },
+          { label: '2 Personas', price: 10.0 },
+        ],
+        available: true,
+      },
+      {
+        id: 'ac-2',
+        category: 'Arroz Chino',
+        name: 'Arroz Especial',
+        description: 'Pollo, chuleta ahumada, camarón, raíz china, maíz, zanahoria, cebollín, pimentón, cebolla.',
+        variants: [
+          { label: '1 Persona', price: 8.0 },
+          { label: '2 Personas', price: 14.0 },
+        ],
+        available: true,
+      },
+      {
+        id: 'ac-3',
+        category: 'Arroz Chino',
+        name: 'Arroz Premium',
+        description: 'Pulpo, camarón, pollo, chuleta ahumada, raíz china, maíz, zanahoria, cebollín, pimentón, cebolla.',
+        variants: [
+          { label: '1 Persona', price: 10.0 },
+          { label: '2 Personas', price: 18.0 },
+        ],
+        available: true,
+      },
+      {
+        id: 'ac-4',
+        category: 'Arroz Chino',
+        name: 'Combo Familiar Arroz Chino',
+        description: 'Pollo, chuleta ahumada, raíz china, maíz, zanahoria, cebollín, pimentón, cebolla, pan al ajillo + Refresco 1.5L.',
+        badge: '4 Personas + Refresco 1.5L',
+        price: 24.0,
+        available: true,
+      },
+
+      // 6. PAPAS FRITAS (Precios en $0.00 editables desde Admin)
+      {
+        id: 'pf-1',
+        category: 'Papas Fritas',
+        name: 'Papas Sencillas',
+        description: 'Ración de papas fritas y salchicha.',
+        variants: [
+          { label: '1 Persona', price: 0.0 },
+          { label: '2 Personas', price: 0.0 },
+        ],
+        available: true,
+      },
+      {
+        id: 'pf-2',
+        category: 'Papas Fritas',
+        name: 'Papas Especiales',
+        description: 'Ración de papas fritas con pollo a la broaster.',
+        variants: [
+          { label: '1 Persona', price: 0.0 },
+          { label: '2 Personas', price: 0.0 },
+        ],
+        available: true,
+      },
+      {
+        id: 'pf-3',
+        category: 'Papas Fritas',
+        name: 'Combo Familiar Papas',
+        description: '700g de papas fritas, 1 pollo a la broaster + Refresco 1.5L.',
+        badge: '+ Refresco 1.5L',
+        price: 0.0,
+        available: true,
+      },
+
+      // 7. BEBIDAS (Precios en $0.00 editables desde Admin)
+      {
+        id: 'beb-1',
+        category: 'Bebidas',
+        name: 'Jugo',
+        description: 'Jugo natural refrescante.',
+        price: 0.0,
+        available: true,
+      },
+      {
+        id: 'beb-2',
+        category: 'Bebidas',
+        name: 'Refresco',
+        description: 'Bebida gaseosa.',
+        price: 0.0,
+        available: true,
+      },
+      {
+        id: 'beb-3',
+        category: 'Bebidas',
+        name: 'Cerveza',
+        description: 'Cerveza bien fría.',
+        price: 0.0,
+        available: true,
+      },
+    ];
+
+    // ==================== STATE ====================
+    let menuItems = [];
+    let settings = { ...DEFAULT_SETTINGS };
+    let ordersHistory = [];
+    let cart = []; // { key, id, name, variantLabel, price, qty, note }
+    let activeCategory = 'Todos';
+    let searchQuery = '';
+    let selectedModality = 'Delivery';
+    let selectedCardVariants = {}; // { itemId: variantIndex }
+    let selectedCardOptions = {};  // { itemId: optionString }
+    let isAdminLoggedIn = false;
+
+    // ==================== STORAGE HELPERS ====================
+    function loadStore() {
+      try {
+        const rawMenu = localStorage.getItem(STORAGE_KEYS.MENU);
+        menuItems = rawMenu ? JSON.parse(rawMenu) : JSON.parse(JSON.stringify(DEFAULT_MENU));
+        if (!rawMenu) localStorage.setItem(STORAGE_KEYS.MENU, JSON.stringify(menuItems));
+
+        const rawSettings = localStorage.getItem(STORAGE_KEYS.SETTINGS);
+        settings = rawSettings ? { ...DEFAULT_SETTINGS, ...JSON.parse(rawSettings) } : { ...DEFAULT_SETTINGS };
+        if (!rawSettings) localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(settings));
+
+        const rawOrders = localStorage.getItem(STORAGE_KEYS.ORDERS);
+        ordersHistory = rawOrders ? JSON.parse(rawOrders) : [];
+      } catch (e) {
+        console.warn('Error cargando almacenamiento local, usando datos por defecto.', e);
+        menuItems = JSON.parse(JSON.stringify(DEFAULT_MENU));
+        settings = { ...DEFAULT_SETTINGS };
+        ordersHistory = [];
+      }
+    }
+
+    function saveMenuStore() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.MENU, JSON.stringify(menuItems));
+      } catch (e) {
+        console.warn('No se pudo guardar el menú en localStorage', e);
+      }
+    }
+
+    function saveSettingsStore() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(settings));
+      } catch (e) {
+        console.warn('No se pudo guardar la configuración en localStorage', e);
+      }
+    }
+
+    function saveOrdersStore() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(ordersHistory));
+      } catch (e) {
+        console.warn('No se pudo guardar el historial de pedidos en localStorage', e);
+      }
+    }
+
+    function formatMoney(amount) {
+      const num = Number(amount) || 0;
+      return num > 0 ? `$${num.toFixed(2)}` : 'Consultar';
+    }
+
+    function showToast(msg, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const div = document.createElement('div');
+      div.className =
+        type === 'error'
+          ? 'px-4 py-3 rounded-2xl bg-red-600 text-white text-xs font-bold shadow-xl animate-fade-up pointer-events-auto'
+          : 'px-4 py-3 rounded-2xl bg-zinc-900 text-amber-200 border border-amber-400/50 text-xs font-semibold shadow-xl animate-fade-up pointer-events-auto';
+      div.textContent = msg;
+      container.appendChild(div);
+      setTimeout(() => {
+        div.style.opacity = '0';
+        div.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => div.remove(), 260);
+      }, 2800);
+    }
+
+    // ==================== BRAND & SETTINGS RENDER ====================
+    function applyBranding() {
+      const mottoQuoted = `“${settings.motto}”`;
+      document.getElementById('header-motto').textContent = mottoQuoted;
+      document.getElementById('footer-motto').textContent = mottoQuoted;
+      document.getElementById('footer-social').textContent = settings.socialHandle;
+      document.getElementById('cart-delivery-note').textContent = settings.deliveryNote || '';
+
+      const socialEl = document.getElementById('header-social');
+      if (socialEl) {
+        socialEl.lastChild.textContent = ` ${settings.socialHandle}`;
+      }
+    }
+
+    // ==================== CATEGORY TABS & CATALOG RENDER ====================
+    function renderCategoryTabs() {
+      const tabsEl = document.getElementById('category-tabs');
+      tabsEl.innerHTML = CATEGORIES.map((cat) => {
+        const active = activeCategory === cat;
+        return `
+          <button type="button" onclick="selectCategory('${cat}')"
+            class="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition shrink-0 ${
+              active
+                ? 'bg-amber-400 text-black shadow-md shadow-amber-500/20'
+                : 'bg-surface text-zinc-300 border border-zinc-800 hover:border-amber-400/40'
+            }">
+            ${cat}
+          </button>
+        `;
+      }).join('');
+    }
+
+    window.selectCategory = function (cat) {
+      activeCategory = cat;
+      renderCategoryTabs();
+      renderMenuCatalog();
+    };
+
+    window.selectCardVariant = function (itemId, variantIdx) {
+      selectedCardVariants[itemId] = variantIdx;
+      renderMenuCatalog();
+    };
+
+    window.selectCardOption = function (itemId, optionVal) {
+      selectedCardOptions[itemId] = optionVal;
+      renderMenuCatalog();
+    };
+
+    function renderMenuCatalog() {
+      const container = document.getElementById('menu-sections-container');
+      const query = searchQuery.trim().toLowerCase();
+
+      const catsToShow = activeCategory === 'Todos'
+        ? CATEGORIES.filter((c) => c !== 'Todos')
+        : [activeCategory];
+
+      let html = '';
+      let totalMatched = 0;
+
+      catsToShow.forEach((cat) => {
+        const items = menuItems.filter((item) => {
+          if (item.category !== cat) return false;
+          if (!query) return true;
+          return (
+            item.name.toLowerCase().includes(query) ||
+            (item.description && item.description.toLowerCase().includes(query)) ||
+            cat.toLowerCase().includes(query)
+          );
+        });
+
+        if (items.length === 0) return;
+        totalMatched += items.length;
+
+        html += `
+          <section class="space-y-3.5">
+            <div class="flex items-center justify-between border-b gold-border pb-2">
+              <h2 class="font-brand text-xl sm:text-2xl font-bold gold-gradient-text tracking-wide">${cat}</h2>
+              <span class="text-[11px] text-zinc-400 font-medium">${items.length} ${items.length === 1 ? 'opción' : 'opciones'}</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+              ${items.map((item) => renderMenuCard(item)).join('')}
+            </div>
+          </section>
+        `;
+      });
+
+      if (totalMatched === 0) {
+        container.innerHTML = `
+          <div class="bg-surface border border-zinc-800 rounded-3xl p-10 text-center space-y-2">
+            <p class="text-sm font-bold text-zinc-200">No encontramos platos con “${searchQuery}”</p>
+            <p class="text-xs text-zinc-400">Prueba buscando otro ingrediente o cambia de categoría.</p>
+            <button type="button" onclick="clearSearchFilter()"
+              class="mt-2 px-4 py-2 rounded-xl bg-amber-400 text-black text-xs font-bold">
+              Ver todo el menú
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = html;
+    }
+
+    function renderMenuCard(item) {
+      const isSoldOut = item.available === false;
+      const hasVariants = Array.isArray(item.variants) && item.variants.length > 0;
+      const hasOptions = Array.isArray(item.options) && item.options.length > 0;
+
+      const selectedVarIdx = selectedCardVariants[item.id] ?? 0;
+      const currentPrice = hasVariants ? item.variants[selectedVarIdx].price : item.price;
+      const selectedOpt = hasOptions ? (selectedCardOptions[item.id] ?? item.options[0]) : '';
+
+      const priceDisplay = currentPrice > 0
+        ? `<span class="text-lg font-extrabold text-amber-300">$${Number(currentPrice).toFixed(2)}</span>`
+        : `<span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-amber-400/15 text-amber-300 border border-amber-400/30">Consultar</span>`;
+
+      return `
+        <article class="bg-surface border ${isSoldOut ? 'border-zinc-800/70 opacity-60' : 'gold-border hover:border-amber-400/60'} rounded-2xl p-4 flex flex-col justify-between gap-3 transition">
+          <div>
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2 flex-wrap">
+                <h3 class="font-brand text-base sm:text-lg font-bold text-white leading-snug">${item.name}</h3>
+                ${item.badge ? `<span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/30">${item.badge}</span>` : ''}
+                ${isSoldOut ? `<span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-red-950 text-red-300 border border-red-800">Agotado</span>` : ''}
+              </div>
+              <div class="shrink-0 text-right">${priceDisplay}</div>
+            </div>
+
+            <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">${item.description || ''}</p>
+          </div>
+
+          <div class="pt-2 border-t border-zinc-800/80 flex items-center justify-between gap-2 flex-wrap">
+            <!-- Variant or Option Selector -->
+            <div class="flex items-center gap-1.5 flex-wrap">
+              ${hasVariants ? item.variants.map((v, idx) => `
+                <button type="button" onclick="selectCardVariant('${item.id}', ${idx})"
+                  class="px-2.5 py-1 rounded-lg text-[11px] font-bold border transition ${
+                    selectedVarIdx === idx
+                      ? 'bg-amber-400/20 text-amber-200 border-amber-400'
+                      : 'bg-card text-zinc-400 border-zinc-700 hover:text-zinc-200'
+                  }">
+                  ${v.label} ${v.price > 0 ? `($${Number(v.price).toFixed(0)})` : ''}
+                </button>
+              `).join('') : ''}
+
+              ${hasOptions ? item.options.map((opt) => `
+                <button type="button" onclick="selectCardOption('${item.id}', '${opt}')"
+                  class="px-2.5 py-1 rounded-lg text-[11px] font-bold border transition ${
+                    selectedOpt === opt
+                      ? 'bg-amber-400/20 text-amber-200 border-amber-400'
+                      : 'bg-card text-zinc-400 border-zinc-700 hover:text-zinc-200'
+                  }">
+                  ${opt}
+                </button>
+              `).join('') : ''}
+            </div>
+
+            <!-- Add Button -->
+            <button type="button" ${isSoldOut ? 'disabled' : `onclick="addToCart('${item.id}')"`}
+              class="ml-auto px-3.5 py-2 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 ${
+                isSoldOut
+                  ? 'bg-zinc-800 text-zinc-500 cursor-not-allowed'
+                  : 'bg-amber-400 hover:bg-amber-300 text-black shadow-md active:scale-95'
+              }">
+              <span>+ Agregar</span>
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    window.clearSearchFilter = function () {
+      searchQuery = '';
+      activeCategory = 'Todos';
+      document.getElementById('search-input').value = '';
+      renderCategoryTabs();
+      renderMenuCatalog();
+    };
+
+    // ==================== CART LOGIC ====================
+    window.addToCart = function (itemId) {
+      const item = menuItems.find((m) => m.id === itemId);
+      if (!item || item.available === false) return;
+
+      const hasVariants = Array.isArray(item.variants) && item.variants.length > 0;
+      const hasOptions = Array.isArray(item.options) && item.options.length > 0;
+
+      let variantLabel = '';
+      let unitPrice = Number(item.price) || 0;
+
+      if (hasVariants) {
+        const vIdx = selectedCardVariants[item.id] ?? 0;
+        variantLabel = item.variants[vIdx].label;
+        unitPrice = Number(item.variants[vIdx].price) || 0;
+      } else if (hasOptions) {
+        variantLabel = selectedCardOptions[item.id] ?? item.options[0];
+      }
+
+      const cartKey = `${item.id}::${variantLabel}`;
+      const existing = cart.find((c) => c.key === cartKey);
+
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          key: cartKey,
+          id: item.id,
+          name: item.name,
+          variantLabel,
+          price: unitPrice,
+          qty: 1,
+          note: '',
+        });
+      }
+
+      updateCartUI();
+      showToast(`Agregado: ${item.name}${variantLabel ? ` (${variantLabel})` : ''}`);
+    };
+
+    window.updateCartQty = function (cartKey, delta) {
+      const idx = cart.findIndex((c) => c.key === cartKey);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
+      updateCartUI();
+    };
+
+    window.updateCartItemNote = function (cartKey, val) {
+      const entry = cart.find((c) => c.key === cartKey);
+      if (entry) entry.note = val;
+    };
+
+    function getCartTotals() {
+      let totalQty = 0;
+      let totalAmount = 0;
+      let hasConsultPrice = false;
+
+      cart.forEach((c) => {
+        totalQty += c.qty;
+        if (c.price > 0) {
+          totalAmount += c.price * c.qty;
+        } else {
+          hasConsultPrice = true;
+        }
+      });
+
+      return { totalQty, totalAmount, hasConsultPrice };
+    }
+
+    function updateCartUI() {
+      const { totalQty, totalAmount, hasConsultPrice } = getCartTotals();
+
+      // Header Badge
+      document.getElementById('header-cart-badge').textContent = totalQty;
+
+      // Floating Mobile Bar
+      const floatingBar = document.getElementById('floating-cart-bar');
+      if (totalQty > 0) {
+        floatingBar.classList.remove('hidden');
+        document.getElementById('floating-cart-count').textContent = totalQty;
+        document.getElementById('floating-cart-total').textContent = `$${totalAmount.toFixed(2)}`;
+      } else {
+        floatingBar.classList.add('hidden');
+      }
+
+      // Drawer Items
+      const itemsContainer = document.getElementById('cart-items-container');
+      const formSection = document.getElementById('checkout-form-section');
+      const footerSection = document.getElementById('cart-drawer-footer');
+
+      if (cart.length === 0) {
+        itemsContainer.innerHTML = `
+          <div class="py-12 text-center space-y-2">
+            <p class="text-2xl">🍣</p>
+            <p class="text-sm font-bold text-zinc-200">Tu carrito está vacío</p>
+            <p class="text-xs text-zinc-400">Agrega rolls, entradas, combos o arroz chino desde el menú.</p>
+          </div>
+        `;
+        formSection.classList.add('hidden');
+        footerSection.classList.add('hidden');
+        return;
+      }
+
+      formSection.classList.remove('hidden');
+      footerSection.classList.remove('hidden');
+
+      itemsContainer.innerHTML = cart
+        .map((c) => {
+          const lineTotal = c.price > 0 ? `$${(c.price * c.qty).toFixed(2)}` : 'Consultar';
+          return `
+            <div class="bg-card border border-zinc-800 rounded-2xl p-3.5 space-y-2.5">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h4 class="text-xs sm:text-sm font-bold text-white">${c.name}</h4>
+                  ${c.variantLabel ? `<span class="text-[11px] font-semibold text-amber-300">${c.variantLabel}</span>` : ''}
+                  <p class="text-[11px] text-zinc-400 mt-0.5">${c.price > 0 ? `$${c.price.toFixed(2)} c/u` : 'Precio a consultar'}</p>
+                </div>
+                <span class="text-sm font-extrabold text-amber-300">${lineTotal}</span>
+              </div>
+
+              <div class="flex items-center justify-between gap-2">
+                <input type="text" value="${c.note.replace(/"/g, '&quot;')}"
+                  oninput="updateCartItemNote('${c.key}', this.value)"
+                  placeholder="Nota (ej. sin cebollín, extra salsa...)"
+                  class="flex-1 px-2.5 py-1.5 rounded-lg bg-surface border border-zinc-700 text-[11px] text-zinc-200 focus:border-amber-400 focus:outline-none" />
+
+                <div class="flex items-center gap-1.5 bg-surface border border-zinc-700 rounded-xl p-1 shrink-0">
+                  <button type="button" onclick="updateCartQty('${c.key}', -1)"
+                    class="w-6 h-6 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-white font-bold text-xs flex items-center justify-center">−</button>
+                  <span class="w-5 text-center text-xs font-bold text-white">${c.qty}</span>
+                  <button type="button" onclick="updateCartQty('${c.key}', 1)"
+                    class="w-6 h-6 rounded-lg bg-amber-400 hover:bg-amber-300 text-black font-bold text-xs flex items-center justify-center">+</button>
+                </div>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      document.getElementById('drawer-total-price').textContent = `$${totalAmount.toFixed(2)}`;
+      const warnEl = document.getElementById('drawer-tbd-warning');
+      if (hasConsultPrice) {
+        warnEl.classList.remove('hidden');
+      } else {
+        warnEl.classList.add('hidden');
+      }
+    }
+
+    window.openCartDrawer = function () {
+      updateCartUI();
+      document.getElementById('cart-drawer-overlay').classList.remove('hidden');
+    };
+
+    window.closeCartDrawer = function () {
+      document.getElementById('cart-drawer-overlay').classList.add('hidden');
+    };
+
+    window.setOrderModality = function (modality) {
+      selectedModality = modality;
+      document.querySelectorAll('.modality-btn').forEach((btn) => {
+        if (btn.dataset.modality === modality) {
+          btn.className = 'modality-btn py-2.5 px-2 rounded-xl border text-xs font-bold bg-amber-400 text-black border-amber-400 transition';
+        } else {
+          btn.className = 'modality-btn py-2.5 px-2 rounded-xl border text-xs font-semibold bg-card text-zinc-300 border-zinc-700 hover:border-amber-400/50 transition';
+        }
+      });
+
+      const addrGroup = document.getElementById('field-address-group');
+      const tableGroup = document.getElementById('field-table-group');
+
+      if (modality === 'Delivery') {
+        addrGroup.classList.remove('hidden');
+        tableGroup.classList.add('hidden');
+      } else {
+        addrGroup.classList.add('hidden');
+        tableGroup.classList.remove('hidden');
+      }
+    };
+
+    window.submitOrderToWhatsApp = function () {
+      if (cart.length === 0) return;
+
+      const clientName = document.getElementById('order-client-name').value.trim();
+      const address = document.getElementById('order-address').value.trim();
+      const tableOrTime = document.getElementById('order-table-time').value.trim();
+      const payment = document.getElementById('order-payment').value;
+      const generalNote = document.getElementById('order-general-note').value.trim();
+
+      if (!clientName) {
+        document.getElementById('order-client-name').focus();
+        showToast('Por favor escribe tu nombre para el pedido.', 'error');
+        return;
+      }
+
+      if (selectedModality === 'Delivery' && !address) {
+        document.getElementById('order-address').focus();
+        showToast('Por favor indica la dirección de entrega para Delivery.', 'error');
+        return;
+      }
+
+      const { totalAmount, hasConsultPrice } = getCartTotals();
+
+      const lines = cart.map((c) => {
+        const variantStr = c.variantLabel ? ` (${c.variantLabel})` : '';
+        const subStr = c.price > 0 ? `$${(c.price * c.qty).toFixed(2)}` : 'Consultar';
+        const noteStr = c.note ? `\n   ↳ _Nota: ${c.note}_` : '';
+        return `• ${c.qty}x *${c.name}${variantStr}* — ${subStr}${noteStr}`;
+      });
+
+      const locationLine =
+        selectedModality === 'Delivery'
+          ? `📍 *Dirección:* ${address}`
+          : tableOrTime
+          ? `🕒 *Detalle (${selectedModality}):* ${tableOrTime}`
+          : '';
+
+      const message = [
+        `🍣 *SAIKI ROLLS* 🍣`,
+        `_"${settings.motto}"_`,
+        ``,
+        `👤 *Cliente:* ${clientName}`,
+        `🛵 *Modalidad:* ${selectedModality}`,
+        locationLine,
+        `💳 *Pago:* ${payment}`,
+        ``,
+        `📋 *DETALLE DEL PEDIDO:*`,
+        ...lines,
+        ``,
+        `💰 *Total estimado:* $${totalAmount.toFixed(2)}${hasConsultPrice ? ' (+ ítems por confirmar)' : ''}`,
+        generalNote ? `📝 *Nota general:* ${generalNote}` : '',
+        ``,
+        `¡Quedo atento a la confirmación de mi pedido! 🙌`,
+      ]
+        .filter(Boolean)
+        .join('\n');
+
+      // Save to local order history for Admin Panel
+      const orderRecord = {
+        id: 'ORD-' + Date.now().toString().slice(-5),
+        createdAt: new Date().toLocaleString('es-VE'),
+        clientName,
+        modality: selectedModality,
+        locationDetail: selectedModality === 'Delivery' ? address : tableOrTime,
+        payment,
+        items: JSON.parse(JSON.stringify(cart)),
+        totalAmount,
+        status: 'Pendiente',
+        whatsappText: message,
+      };
+      ordersHistory.unshift(orderRecord);
+      saveOrdersStore();
+
+      const cleanPhone = (settings.whatsappPhone || '584142945334').replace(/\D/g, '');
+      const waUrl = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(message)}`;
+
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+      showToast('¡Pedido listo! Abriendo WhatsApp...');
+    };
+
+    // ==================== ADMIN PANEL LOGIC ====================
+    window.openAdminModal = function () {
+      if (isAdminLoggedIn) {
+        showAdminView();
+        return;
+      }
+      document.getElementById('admin-pin-input').value = '';
+      document.getElementById('admin-pin-modal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('admin-pin-input').focus(), 80);
+    };
+
+    window.closeAdminModal = function () {
+      document.getElementById('admin-pin-modal').classList.add('hidden');
+    };
+
+    window.verifyAdminPin = function () {
+      const entered = document.getElementById('admin-pin-input').value.trim();
+      if (entered === String(settings.adminPin || '2026')) {
+        isAdminLoggedIn = true;
+        closeAdminModal();
+        showAdminView();
+        showToast('Bienvenido al Panel de Saiki Rolls');
+      } else {
+        showToast('PIN incorrecto. Intenta nuevamente.', 'error');
+        document.getElementById('admin-pin-input').value = '';
+        document.getElementById('admin-pin-input').focus();
+      }
+    };
+
+    function showAdminView() {
+      document.getElementById('catalog-view').classList.add('hidden');
+      document.getElementById('menu-controls-bar').classList.add('hidden');
+      document.getElementById('floating-cart-bar').classList.add('hidden');
+      document.getElementById('admin-view').classList.remove('hidden');
+      renderAdminMenuList();
+      renderAdminOrdersList();
+      loadAdminSettingsForm();
+    }
+
+    window.exitAdminView = function () {
+      document.getElementById('admin-view').classList.add('hidden');
+      document.getElementById('catalog-view').classList.remove('hidden');
+      document.getElementById('menu-controls-bar').classList.remove('hidden');
+      renderMenuCatalog();
+      updateCartUI();
+    };
+
+    window.switchAdminTab = function (tab) {
+      ['menu', 'orders', 'settings'].forEach((t) => {
+        document.getElementById(`admin-panel-${t}`).classList.add('hidden');
+      });
+      document.getElementById(`admin-panel-${tab}`).classList.remove('hidden');
+
+      document.querySelectorAll('.admin-tab-btn').forEach((btn) => {
+        if (btn.dataset.adminTab === tab) {
+          btn.className = 'admin-tab-btn py-2.5 px-3 rounded-xl text-xs font-bold bg-amber-400 text-black transition';
+        } else {
+          btn.className = 'admin-tab-btn py-2.5 px-3 rounded-xl text-xs font-semibold text-zinc-400 hover:text-white transition';
+        }
+      });
+
+      if (tab === 'menu') renderAdminMenuList();
+      if (tab === 'orders') renderAdminOrdersList();
+      if (tab === 'settings') loadAdminSettingsForm();
+    };
+
+    window.renderAdminMenuList = function () {
+      const filterCat = document.getElementById('admin-filter-cat').value;
+      const listEl = document.getElementById('admin-menu-list');
+      const filtered = filterCat === 'ALL' ? menuItems : menuItems.filter((m) => m.category === filterCat);
+
+      listEl.innerHTML = filtered
+        .map((item) => {
+          const hasVariants = Array.isArray(item.variants) && item.variants.length > 0;
+          return `
+            <div class="bg-surface border border-zinc-800 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex-1 min-w-0 space-y-1">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-md bg-zinc-800 text-amber-300">${item.category}</span>
+                  <input type="text" value="${item.name.replace(/"/g, '&quot;')}"
+                    onchange="adminEditItemField('${item.id}', 'name', this.value)"
+                    class="font-bold text-sm text-white bg-transparent border-b border-transparent focus:border-amber-400 focus:outline-none" />
+                </div>
+                <input type="text" value="${(item.description || '').replace(/"/g, '&quot;')}"
+                  onchange="adminEditItemField('${item.id}', 'description', this.value)"
+                  class="w-full text-xs text-zinc-400 bg-transparent border-b border-transparent focus:border-amber-400 focus:outline-none" />
+              </div>
+
+              <div class="flex items-center gap-2 flex-wrap shrink-0">
+                ${
+                  hasVariants
+                    ? item.variants
+                        .map(
+                          (v, idx) => `
+                        <label class="flex items-center gap-1 bg-card border border-zinc-700 px-2.5 py-1.5 rounded-xl text-[11px] text-zinc-300">
+                          <span>${v.label}: $</span>
+                          <input type="number" step="0.5" min="0" value="${v.price}"
+                            onchange="adminEditVariantPrice('${item.id}', ${idx}, this.value)"
+                            class="w-14 bg-transparent font-bold text-amber-300 focus:outline-none" />
+                        </label>
+                      `
+                        )
+                        .join('')
+                    : `
+                        <label class="flex items-center gap-1 bg-card border border-zinc-700 px-2.5 py-1.5 rounded-xl text-xs text-zinc-300">
+                          <span>Precio $</span>
+                          <input type="number" step="0.5" min="0" value="${item.price}"
+                            onchange="adminEditItemField('${item.id}', 'price', parseFloat(this.value) || 0)"
+                            class="w-16 bg-transparent font-bold text-amber-300 focus:outline-none" />
+                        </label>
+                      `
+                }
+
+                <button type="button" onclick="adminToggleAvailable('${item.id}')"
+                  class="px-3 py-1.5 rounded-xl text-[11px] font-bold transition ${
+                    item.available !== false
+                      ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
+                      : 'bg-red-950 text-red-300 border border-red-800'
+                  }">
+                  ${item.available !== false ? 'Disponible' : 'Agotado'}
+                </button>
+
+                <button type="button" onclick="adminDeleteItem('${item.id}')" title="Eliminar plato"
+                  class="p-2 rounded-xl bg-zinc-900 hover:bg-red-950 text-zinc-400 hover:text-red-300 transition">
+                  ✕
+                </button>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    };
+
+    window.adminEditItemField = function (itemId, field, value) {
+      const item = menuItems.find((m) => m.id === itemId);
+      if (!item) return;
+      item[field] = value;
+      saveMenuStore();
+      showToast('Cambio guardado en el menú.');
+    };
+
+    window.adminEditVariantPrice = function (itemId, variantIdx, rawVal) {
+      const item = menuItems.find((m) => m.id === itemId);
+      if (!item || !item.variants || !item.variants[variantIdx]) return;
+      item.variants[variantIdx].price = Math.max(0, parseFloat(rawVal) || 0);
+      saveMenuStore();
+      showToast('Precio actualizado.');
+    };
+
+    window.adminToggleAvailable = function (itemId) {
+      const item = menuItems.find((m) => m.id === itemId);
+      if (!item) return;
+      item.available = item.available === false;
+      saveMenuStore();
+      renderAdminMenuList();
+      showToast(item.available ? 'Plato habilitado' : 'Plato marcado como Agotado');
+    };
+
+    window.adminDeleteItem = function (itemId) {
+      menuItems = menuItems.filter((m) => m.id !== itemId);
+      saveMenuStore();
+      renderAdminMenuList();
+      showToast('Ítem eliminado del menú.');
+    };
+
+    window.adminAddMenuItem = function () {
+      const category = document.getElementById('new-item-category').value;
+      const name = document.getElementById('new-item-name').value.trim();
+      const price = Math.max(0, parseFloat(document.getElementById('new-item-price').value) || 0);
+      const description = document.getElementById('new-item-desc').value.trim();
+
+      if (!name) {
+        showToast('Escribe el nombre del plato o bebida.', 'error');
+        return;
+      }
+
+      menuItems.push({
+        id: 'custom-' + Date.now(),
+        category,
+        name,
+        description,
+        price,
+        available: true,
+      });
+
+      saveMenuStore();
+      document.getElementById('new-item-name').value = '';
+      document.getElementById('new-item-price').value = '';
+      document.getElementById('new-item-desc').value = '';
+      renderAdminMenuList();
+      showToast(`"${name}" agregado a ${category}.`);
+    };
+
+    function renderAdminOrdersList() {
+      document.getElementById('admin-orders-badge').textContent = ordersHistory.length;
+      const listEl = document.getElementById('admin-orders-list');
+
+      if (ordersHistory.length === 0) {
+        listEl.innerHTML = `
+          <div class="bg-surface border border-zinc-800 rounded-2xl p-8 text-center text-xs text-zinc-400">
+            Aún no hay pedidos registrados desde esta sesión.
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = ordersHistory
+        .map(
+          (ord) => `
+          <div class="bg-surface border border-zinc-800 rounded-2xl p-4 space-y-2">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-extrabold text-amber-300">${ord.id}</span>
+                <span class="text-xs font-bold text-white">${ord.clientName}</span>
+                <span class="text-[11px] px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-300">${ord.modality}</span>
+              </div>
+              <span class="text-[11px] text-zinc-400">${ord.createdAt}</span>
+            </div>
+            <p class="text-xs text-zinc-300">
+              ${ord.items.map((i) => `${i.qty}x ${i.name}${i.variantLabel ? ` (${i.variantLabel})` : ''}`).join(' · ')}
+            </p>
+            <div class="flex items-center justify-between pt-2 border-t border-zinc-800/80 text-xs">
+              <span class="font-bold text-amber-300">Total: $${Number(ord.totalAmount).toFixed(2)} (${ord.payment})</span>
+              <span class="text-[11px] font-semibold text-emerald-400">${ord.status}</span>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    window.clearAdminOrders = function () {
+      ordersHistory = [];
+      saveOrdersStore();
+      renderAdminOrdersList();
+      showToast('Historial de pedidos limpiado.');
+    };
+
+    function loadAdminSettingsForm() {
+      document.getElementById('cfg-whatsapp').value = settings.whatsappPhone || '';
+      document.getElementById('cfg-social').value = settings.socialHandle || '';
+      document.getElementById('cfg-motto').value = settings.motto || '';
+      document.getElementById('cfg-delivery-note').value = settings.deliveryNote || '';
+      document.getElementById('cfg-pin').value = '';
+    }
+
+    window.saveAdminSettings = function () {
+      const wa = document.getElementById('cfg-whatsapp').value.replace(/\D/g, '');
+      const social = document.getElementById('cfg-social').value.trim();
+      const motto = document.getElementById('cfg-motto').value.trim();
+      const deliveryNote = document.getElementById('cfg-delivery-note').value.trim();
+      const newPin = document.getElementById('cfg-pin').value.trim();
+
+      if (wa.length >= 8) settings.whatsappPhone = wa;
+      if (social) settings.socialHandle = social;
+      if (motto) settings.motto = motto;
+      settings.deliveryNote = deliveryNote;
+      if (newPin.length >= 4) settings.adminPin = newPin;
+
+      saveSettingsStore();
+      applyBranding();
+      showToast('Configuración guardada correctamente.');
+    };
+
+    window.resetDefaultMenu = function () {
+      menuItems = JSON.parse(JSON.stringify(DEFAULT_MENU));
+      saveMenuStore();
+      renderAdminMenuList();
+      showToast('Menú original restaurado.');
+    };
+
+    // ==================== INITIALIZATION ====================
+    document.addEventListener('DOMContentLoaded', () => {
+      loadStore();
+      applyBranding();
+      renderCategoryTabs();
+      renderMenuCatalog();
+      updateCartUI();
+
+      document.getElementById('search-input').addEventListener('input', (e) => {
+        searchQuery = e.target.value || '';
+        renderMenuCatalog();
+      });
+
+      document.getElementById('admin-pin-input').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') verifyAdminPin();
+      });
+    });
+  </script>
+</body>
+</html>
